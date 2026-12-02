@@ -29,7 +29,7 @@ Panel Filters > search a name, press Return (typing alone does not filter) > the
 
 ## Captions
 
-Panel Captions > Auto captions > spoken language > Generate. With one caption selected, the right panel (Basic tab) has "apply to all main captions": the capitals button, size and a text preset reach every caption. Click the preset card with a caption selected: it styles all captions; the + on the card adds a new text clip instead. The Captions panel lists every caption's text: read and correct there. To split a caption into two, put the cursor in its text field where the break goes and press Return.
+Panel Captions > Auto captions > spoken language > Generate. With one caption selected, the right panel (Basic tab) has "apply to all main captions": the capitals button, size and a text preset reach every caption. Click the preset card with a caption selected: it styles all captions; the + on the card adds a new text clip instead. The Captions panel lists every caption's text: read and correct there. To split a caption into two: with full-screen control, click in its text field, move the cursor word by word to where the break goes and press Return. In the background the keyboard does not reach the app and typing into the field is refused; the cut button on the timeline splits the clip but leaves the whole text in both halves, so for this step ask the user for full-screen control.
 
 ## Export
 
