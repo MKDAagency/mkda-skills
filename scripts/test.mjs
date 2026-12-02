@@ -16,6 +16,7 @@ const run = (cmd, ...a) => {
 const ok = (r) => assert.equal(r.code, 0, r.out);
 
 for (const s of ["script", "proposals"]) ok(run(py, join(S, `mkda-${s}/scripts/check.py`), "--selftest"));
+for (const f of ["silence", "tone"]) ok(run(py, join(S, `mkda-editing/scripts/${f}.py`), "--selftest"));
 const C = join(S, "mkda-content/scripts");
 ok(run(process.execPath, join(C, "text.mjs"), "--selftest"));
 

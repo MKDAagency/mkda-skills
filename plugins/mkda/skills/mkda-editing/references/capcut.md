@@ -1,0 +1,36 @@
+# CapCut (desktop) with computer control
+
+Menus can change with the version: if a name differs, look at the screen and adapt, then write the difference in the user's rules.
+
+## Working in the background
+
+- Use the background computer tools of the app, so the user keeps their mouse. Take a screenshot after every action and zoom to read values: number fields often do not accept typing, so drag the sliders and read the value.
+- Never click a toolbar icon you have not read: look its name up first. AI buttons next to the cut buttons apply effects you did not ask for. If one is hit by mistake, undo at once.
+- Coordinates change when the layout changes (a track added or removed, a panel resized). Take a new screenshot after every add or delete.
+- Selecting several clips: drag a box from empty space on the right of the track towards the left, then check every clip is highlighted. Delete them together with the bin.
+- A bigger properties panel: drag the divider between the panels and the timeline downwards, and read a whole tab with one zoom.
+
+## Cuts
+
+Cut right to left, so the points you measured do not move. Clip selected, playhead on the point, then the toolbar cut-left or cut-right button. Verify on the timecode first.
+
+## Audio
+
+Separating the voice from a video clip extracts the audio and isolates the voice in one step. Apply the vocal filter once with "apply to all". Volume, fade in and fade out are in the Basic tab of the audio clip.
+
+## Adjustment layers
+
+Panel Adjustment (top left) > "Custom adjustment" > the + on the card puts a 3-second layer at the playhead **on a new track above**. Put the playhead at 0:00 first and check the timecode. Drag the right edge to the end of the video. Each layer has Basic, HSL, Curves, Colour wheels and Mask tabs; scopes appear under the preview while a layer is selected.
+In HSL the first filled circle is a colour picked with the eyedropper: use it to correct skin or one garment on its own layer.
+
+## Filters
+
+Panel Filters > search a name, press Return (typing alone does not filter) > the + on the card with the playhead at 0:00 > drag the edge to the end and set the intensity slider.
+
+## Captions
+
+Panel Captions > Auto captions > spoken language > Generate. With one caption selected, the right panel (Basic tab) has "apply to all main captions": the capitals button, size and a text preset reach every caption. Click the preset card with a caption selected: it styles all captions; the + on the card adds a new text clip instead. The Captions panel lists every caption's text: read and correct there. To split a caption into two, put the cursor in its text field where the break goes and press Return.
+
+## Export
+
+Only after the user's yes: Export, the highest resolution and bitrate the user wants, the frame rate of the footage, their folder.

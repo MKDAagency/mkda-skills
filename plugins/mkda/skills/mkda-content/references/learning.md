@@ -16,7 +16,7 @@ There are two layers.
 ```
 ~/MKDA/
   profile.md                        the brand: one file, shared by all MKDA skills
-  rules/script.md, content.md, proposals.md     what the user taught each skill
+  rules/script.md, content.md, proposals.md, editing.md     what the user taught each skill
   clients/<name>.md                 optional: one file per client, for people who work for others
   output/                           finished work
 ```

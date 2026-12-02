@@ -1,6 +1,6 @@
 {
   "name": "mkda-skills",
-  "description": "Skills by MKDA Digital Marketing Agency: video scripts, social content and proposals that learn how you work.",
+  "description": "Skills by MKDA Digital Marketing Agency: video scripts, social content, proposals and video editing that learn how you work.",
   "owner": {
     "name": "MKDA Digital Marketing Agency",
     "url": "https://mkdaagency.com"
@@ -9,7 +9,7 @@
     {
       "name": "mkda",
       "source": "./plugins/mkda",
-      "description": "Three skills that work in your brand and remember your corrections: video scripts, Instagram content (carousels, stories, reels, captions) and PDF proposals.",
+      "description": "Four skills that work in your brand and remember your corrections: video scripts, Instagram content (carousels, stories, reels, captions), PDF proposals and video editing.",
       "category": "marketing"
     }
   ]

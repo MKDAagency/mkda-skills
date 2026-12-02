@@ -6,7 +6,7 @@
 
 **Tell Claude what you need. Get work that looks and sounds like your business.**
 
-Claude is an AI assistant. A *skill* is a set of instructions that teaches it a job. These three come from the method of [MKDA Digital Marketing Agency](https://mkdaagency.com). They are free, you don't need to know how to code, and they work in your language.
+Claude is an AI assistant. A *skill* is a set of instructions that teaches it a job. These four come from the method of [MKDA Digital Marketing Agency](https://mkdaagency.com). They are free, you don't need to know how to code, and they work in your language.
 
 **[Install](#install)** · [What you get](#what-you-get) · [First message](#your-first-message) · [How it learns](#how-it-learns) · [Questions](#questions)
 
@@ -36,6 +36,14 @@ Carousels, stories, reels and captions. It researches the topic, shows you the s
 Hook, message and closing, in lines made to be spoken. You get a Word document with a box to tick after each take.
 
 > "Write 5 video scripts for my business, we film on Thursday."
+
+### ✂️ mkda-editing: your video, edited
+
+![A timeline with captions, colour layers, video, voice and music](docs/images/example-editing.jpg)
+
+It opens CapCut on your computer and edits like you would: cuts silences and repeated takes, balances voice and music so nothing clips, colour-grades on one layer per correction, and writes short capital captions, with a question mark only where the voice really asks. It never exports without your yes.
+
+> "Edit these clips into a 30-second video, music under my voice."
 
 ### 📄 mkda-proposals: proposals worth sending
 
@@ -84,7 +92,7 @@ It is saved to your account, so you find it in chat, Cowork and Claude Code. Men
 |---|---|
 | **Claude chat** | texts, scripts and storyboards; files when the tools are available there |
 | **Cowork** | files and folders on your computer, depending on its tools and permissions |
-| **Claude Code** | everything, finished videos included |
+| **Claude Code** | everything, finished videos included; the only way to let editing drive your computer |
 
 ## Your first message
 
@@ -98,6 +106,9 @@ Use mkda-content. Make a carousel about [topic].
 ```
 ```
 Use mkda-proposals. Prepare a proposal for [client] for [service].
+```
+```
+Use mkda-editing. Edit the clips in my CapCut project into a short video.
 ```
 
 You can also type `/` and pick the skill. The first time it asks a few questions: have your website, logo and colours at hand.
@@ -140,7 +151,7 @@ Start a new chat, check that the plugin is on in **Customize > Plugins**, and na
 <details>
 <summary><b>It says a tool is missing</b></summary>
 
-Pages and videos need tools. The skill tells you which, and installs the ones it can only if you say yes. Scripts need Python; proposals need Python with Playwright, Pillow and pypdf; content needs Node 22, plus ffmpeg for video. Without them it still gives you texts and storyboards.
+Pages and videos need tools. The skill tells you which, and installs the ones it can only if you say yes. Scripts need Python; proposals need Python with Playwright, Pillow and pypdf; content needs Node 22, plus ffmpeg for video; editing needs Claude Code or the Claude app with computer use turned on, CapCut, and ffmpeg. Without them it still gives you texts and storyboards.
 </details>
 <details>
 <summary><b>Can it publish for me or send emails?</b></summary>
