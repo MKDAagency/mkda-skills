@@ -27,6 +27,10 @@ The user's layer wins over this page.
 - Match the look the user already publishes. Ask for reference videos or measure them, and compare your frame to theirs (average brightness, saturation) instead of trusting old numbers.
 - Social platforms compress: a little clarity (about 20) and sharpness (about 10) on the last layer.
 
+## Movement
+
+- Slow keyframes on the scale of each video clip give life to talking-head footage: start a clip at 105% and end it at 115%, the next one starts at 115% and ends at 105%, and so on. Cuts stay smooth because each clip starts at the scale the previous one ended. Never go under 100%. Take care with 4K footage on a 4K timeline: 115% costs sharpness.
+
 ## Captions
 
 - Always capitals, short, centred, never a paragraph. Break a long sentence into pieces of a few words, so the viewer reads little and still sees something moving.

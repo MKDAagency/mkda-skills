@@ -34,3 +34,7 @@ Panel Captions > Auto captions > spoken language > Generate. With one caption se
 ## Export
 
 Only after the user's yes: Export, the highest resolution and bitrate the user wants, the frame rate of the footage, their folder.
+
+## Scale keyframes
+
+Select the clip, Video > Basic > Transform > Resize. The diamond on the right adds a keyframe at the playhead, which must be inside the clip (1-2 px after its start). Click the ruler at the clip start, click the diamond, triple-click the value, type it, then click a neutral spot of the panel to confirm (Return and Tab do not work, and Cmd+A with the focus on the timeline selects every clip). Do the same 1-2 px before the clip end. Confirm each keyframe twice: the first write on a new keyframe often shows 9999%. Check by selecting another clip and coming back, then reading the value at the start and the end. This needs full-screen control; stop if another app comes to the front while typing.
