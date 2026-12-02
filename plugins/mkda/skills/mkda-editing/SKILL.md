@@ -45,6 +45,8 @@ Select clips of the same kind **together** and change them as a batch.
 
 Listen to every cut. Captions: right words, accents, inside the safe area. Music never above the voice. Read the timeline again for duplicates and leftovers (disabled layers are deleted, not kept).
 
+Final checklist: every track read once more (no duplicate, no disabled layer, all tracks unlocked, no clip split by mistake); captions read one by one; audio peaks measured on the sources (`ffmpeg -af volumedetect`) with the gain you set, so nothing clips and the voice is not too quiet; cuts and caption breaks watched in the preview.
+
 Then one message: what was done, the length, what was not checked. **Ask before exporting.**
 
 ## 6. Export
