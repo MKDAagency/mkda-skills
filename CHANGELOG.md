@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.1.2
+
+mkda-editing: capitals with one button on all captions, pasting a text preset onto captions, checking auto captions, reliable sliders, a new music track for each video.
+
 ## 1.1.1
 
 mkda-editing: captions in pieces of 2-4 words instead of word by word, scale keyframes on every other clip, a default two-band mask. Old conflicting values removed.

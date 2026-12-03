@@ -23,13 +23,15 @@ Separating the voice from a video clip extracts the audio and isolates the voice
 Panel Adjustment (top left) > "Custom adjustment" > the + on the card puts a 3-second layer at the playhead **on a new track above**. Put the playhead at 0:00 first and check the timecode. Drag the right edge to the end of the video. Each layer has Basic, HSL, Curves, Colour wheels and Mask tabs; scopes appear under the preview while a layer is selected.
 In HSL the first filled circle is a colour picked with the eyedropper: use it to correct skin or one garment on its own layer.
 
+Sliders in the background: drags shorter than about 25 px do not register; drag past the target and back in one path, then fine-tune with the small arrows next to the value (1 click = 1 unit). Set all sliders of a panel in one batch and check them with one zoom.
+
 ## Filters
 
 Panel Filters > search a name, press Return (typing alone does not filter) > the + on the card with the playhead at 0:00 > drag the edge to the end and set the intensity slider.
 
 ## Captions
 
-Panel Captions > Auto captions > spoken language > Generate. With one caption selected, the right panel (Basic tab) has "apply to all main captions": the capitals button, size and a text preset reach every caption. Click the preset card with a caption selected: it styles all captions; the + on the card adds a new text clip instead. The Captions panel lists every caption's text: read and correct there. To split a caption into two (needs full-screen control, the keyboard does not reach the app in the background): **lock every track except the captions** (padlock icons), click the ruler at the cut point, click the caption, press the cut button; then, for each half, select it, click the text field in the right panel (Text tab), select all, type the new text. Work from right to left, and do not undo repeatedly: the history goes back letter by letter and then past your earlier edits. Unlock the tracks and read the caption list again.
+Panel Captions > Auto captions > spoken language > Generate. With one caption selected, the right panel (Basic tab) has "apply to all main captions": the capitals button, size and a text preset reach every caption. Capitals: select every caption clip > Text tab > the capitals (TT) button; never retype text in capitals, fix only the words and press the button again. Click the preset card with a caption selected to style all captions; if it only opens a preview, drag the preset to the timeline, right-click that clip > copy attributes, delete it, box-select every caption > right-click > paste attributes. Auto captions can invent words: compare each line with an independent transcript of the same cuts. The Captions panel lists every caption's text: read and correct there. To split a caption into two (needs full-screen control, the keyboard does not reach the app in the background): **lock every track except the captions** (padlock icons), click the ruler at the cut point, click the caption, press the cut button; then, for each half, select it, click the text field in the right panel (Text tab), select all, type the new text. Work from right to left, and do not undo repeatedly: the history goes back letter by letter and then past your earlier edits. Unlock the tracks and read the caption list again.
 
 ## Export
 

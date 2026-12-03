@@ -13,6 +13,7 @@ The user's layer wins over this page.
 
 - Peaks of the finished mix under -6 dB; never let it clip. Louder is not better: balance voice, music and effects.
 - Start with the voice around -2 dB of gain on the clip, then check the peaks. If a clip clips, lower that clip only. **Never set the voice to the maximum.**
+- A different track for each video of the same client, and no silent or quiet intro: cut it so the music is full from 0:00.
 - Music about 13 dB under the voice (around -15 dB of gain), fade out 2 s. If words blur, lower it more: music dense in the same frequencies as the voice hides consonants.
 - Delivery loudness for social video is about -14 LUFS (peak and LUFS are different measures). If the editor has no meter, compare with a finished video you like.
 - Ducking (music drops under the voice): 6-12 dB, attack 30-80 ms, release 250-700 ms. Without it, keep the music steady and low. Clean the voice track first.
