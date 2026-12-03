@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.1.3
+
+mkda-editing: captions checked twice, caption text typed with full-screen control, scale keyframes in the background, an existing grade is kept in duplicated projects.
+
 ## 1.1.2
 
 mkda-editing: capitals with one button on all captions, pasting a text preset onto captions, checking auto captions, reliable sliders, a new music track for each video.

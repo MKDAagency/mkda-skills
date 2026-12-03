@@ -21,6 +21,7 @@ The user's layer wins over this page.
 
 ## Colour grading
 
+- A duplicated project that already carries adjustment layers keeps its grade: only stretch the layers to the new length. Grade from scratch only on an empty project.
 - Correct first, then give a look. Exposure and white balance before colour.
 - **One adjustment layer per correction**, each as long as the video: for example mask and vignette, basic colour, exposure, detail, and one layer for each colour you pick with the eyedropper (skin, clothing, brand colour).
 - Read the scopes before and after every change: waveform for brightness, RGB parade for balance (the three columns level on neutrals), vectorscope for colour (skin sits near the skin-tone line). Scopes inform, your eye decides.
@@ -36,6 +37,7 @@ The user's layer wins over this page.
 ## Captions
 
 - Always capitals, centred, **pieces of 2-4 words** (about 28 characters at most), never word by word and never a paragraph: the viewer reads little and still sees something moving. Break after a subject or phrase; never split an article from its noun or a preposition from its noun. The question mark goes on the piece that ends the question.
+- Check captions twice: each line against a transcript of the cut footage (stray numbers, words never said, names and web addresses), then a full reread for question marks.
 - Correct what the transcript got wrong: names, accents, apostrophes. A repeated or abandoned take is cut from the video, not captioned.
 - No full stop at the end of a statement. A question mark only on real questions, decided from the **tone of the voice** with `scripts/tone.py`: a rising voice is a question; a falling voice is a statement even if the words look like a question; an order ("divide the kilometres") is never a question.
 - Use the user's own caption preset if they have one; otherwise propose a style from the brand.
