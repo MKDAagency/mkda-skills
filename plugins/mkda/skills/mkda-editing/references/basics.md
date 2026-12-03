@@ -25,15 +25,16 @@ The user's layer wins over this page.
 - Read the scopes before and after every change: waveform for brightness, RGB parade for balance (the three columns level on neutrals), vectorscope for colour (skin sits near the skin-tone line). Scopes inform, your eye decides.
 - **Skin always in range**: brightest part of the face near 70% on the waveform, colour on the skin-tone line. Never over-saturated; the result must look natural.
 - Match the look the user already publishes. Ask for reference videos or measure them, and compare your frame to theirs (average brightness, saturation) instead of trusting old numbers.
+- Mask to guide the eye: two soft bands (top and bottom in 16:9, left and right in 9:16) with light negative exposure (about -7). Stronger darkening crushes the blacks.
 - Social platforms compress: a little clarity (about 20) and sharpness (about 10) on the last layer.
 
 ## Movement
 
-- Slow keyframes on the scale of each video clip give life to talking-head footage: start a clip at 105% and end it at 115%, the next one starts at 115% and ends at 105%, and so on. Cuts stay smooth because each clip starts at the scale the previous one ended. Never go under 100%. Take care with 4K footage on a 4K timeline: 115% costs sharpness.
+- Slow scale keyframes give life to talking-head footage, on **every other clip**: the 1st, 3rd, 5th… clip goes from 105% to 115%, the clips in between stay at 100%. Put the first keyframe on the clip's first frame and the last one on its last frame: if it lands on the next clip's first frame, the scale bounces. Never go under 100%. Take care with 4K footage on a 4K timeline: 115% costs sharpness.
 
 ## Captions
 
-- Always capitals, short, centred, never a paragraph. Break a long sentence into pieces of a few words, so the viewer reads little and still sees something moving.
+- Always capitals, centred, **pieces of 2-4 words** (about 28 characters at most), never word by word and never a paragraph: the viewer reads little and still sees something moving. Break after a subject or phrase; never split an article from its noun or a preposition from its noun. The question mark goes on the piece that ends the question.
 - Correct what the transcript got wrong: names, accents, apostrophes. A repeated or abandoned take is cut from the video, not captioned.
 - No full stop at the end of a statement. A question mark only on real questions, decided from the **tone of the voice** with `scripts/tone.py`: a rising voice is a question; a falling voice is a statement even if the words look like a question; an order ("divide the kilometres") is never a question.
 - Use the user's own caption preset if they have one; otherwise propose a style from the brand.

@@ -1,6 +1,6 @@
 ---
 name: mkda-editing
-description: Edits your video in CapCut or another editor by driving the computer: cuts, audio, music, colour layers, word-by-word captions. Learns your corrections. Use for video editing.
+description: Edits your video in CapCut or another editor by driving the computer: cuts, audio, music, colour layers, short captions. Learns your corrections. Use for video editing.
 license: Apache-2.0
 ---
 
