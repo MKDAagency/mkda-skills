@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.3.0
+
+mkda-content: reels are 15 seconds by default (up to 30 when asked) with full frames, gentle movement and no overlaps in transitions; the carousel cover is always a still image; research reads the best articles of the day from at least three sources and drops advice they disagree on; texts follow how people really ask about the topic; app screens are redrawn in HTML with made-up data instead of the user's recordings.
+
 ## 1.2.0
 
 Storytelling in mkda-script, mkda-content and mkda-proposals, from a review of more than 120 sources (meta-analyses, platform guides, sales research, talks). A story card before writing (one line, effect, character, want and obstacle, spine), a storytelling check on every spoken script with more or less story by awareness level, story rules for carousels and reels, and proposals told as a story with the client as the hero. Shared page: `references/storytelling.md`.

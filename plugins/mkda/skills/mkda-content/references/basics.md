@@ -34,10 +34,12 @@ Every piece tells a story, carousel, stories, reel and caption alike. Rules and 
 - No invented numbers, no results promised, no sources on slides (they stay in `research.md`).
 - Everyday words over technical ones. Avoid machine habits: lists of three everywhere, "not only... but also", one-word questions, sentences all the same length.
 - When the topic is a category, name several tools, not one.
+- Talk the way people talk: before writing, read real questions and comments on the topic (forums, Reddit, comments under posts). Short questions, one thing at a time.
 
 ## Images
 
 - Real ones: the user's photos, official screens, free-licence photos with the licence checked. Keep the source in `research.md`.
+- Inside an app (menus, chat, settings) the screen is redrawn in HTML instead of using the user's own recordings: full width, made-up accounts and texts, no logos or real personal data, each part of the interface on its own layer so it can move. Menu labels as they appear in the audience's language; if they could not be seen, note in `research.md` that they must be checked on a phone.
 - No AI image in place of something real. A diagram only for a concept with no screen, one per post.
 - A screen is shown whole at least once, at least 900 px wide; then zoom on the point.
 - Every image teaches something: if removing it changes nothing, remove it.
@@ -47,5 +49,5 @@ Every piece tells a story, carousel, stories, reel and caption alike. Rules and 
 
 - Carousel: 6-7 slides, up to 10 when the topic starts from zero. Cover, what it is, the content one thing per slide, recap to save, close.
 - Stories: 5-6, at most 20 words each, room for stickers, a visible thread. They go over the carousel in practical bits.
-- Reel: 20-30 seconds, silent by default so the user picks the music.
+- Reel: 15 seconds (up to 30 when the user asks), silent by default so the user picks the music.
 - Two or three carousel slides and stories may be short videos, where movement shows something.

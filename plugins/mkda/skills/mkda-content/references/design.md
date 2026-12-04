@@ -12,6 +12,7 @@ Pieces in `theme.css`: `.dark`, `.tint`, `.photo` (full image `img.bg` with `.ve
 - Text at least 28 px in carousels, 36 in stories. Blocks at least 48 px apart.
 - Text never covers text, lines or the important part of an image. Wanted annotations get `data-over`.
 - Logo and handle only on cover and close.
+- The carousel cover never moves: slide 1 is a still image, complete from the first pixel (title, key word and image in place), so it reads well when the carousel is published. Moving slides start from slide 2.
 - Other alphabets: set a font that has them in the profile and is installed on the computer. Set `lang` and `dir` on `<html>`.
 
 `build.mjs` reports: `MISSING IMAGE`, `TEXT CUT`, `OUT OF SAFE AREA`, `OVERLAP`, `SMALL TEXT`, `LONG TITLE`, `LOW CONTRAST`, `SLIDE COUNT`, `BANNED`, `PLACEHOLDER`. It cannot judge beauty, truth or a badly cropped face: look at the sheet.

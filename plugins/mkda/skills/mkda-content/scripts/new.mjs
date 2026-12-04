@@ -33,7 +33,7 @@ const logo = (key) => {
 const values = {
   LANG: esc([p.languages].flat()[0]), BRAND: esc(p.brand), HANDLE: esc(p.handle),
   LOGO_LIGHT: logo("logo_light"), LOGO_DARK: logo("logo_dark"), FORMAT: kind,
-  HEIGHT: kind === "reel" || kind === "story" ? 1920 : 1350, DURATION: kind === "reel" ? 20 : 6,
+  HEIGHT: kind === "reel" || kind === "story" ? 1920 : 1350, DURATION: kind === "reel" ? 15 : 6,
   BG: p.color_background, TEXT: p.color_text, ACCENT: p.color_accent, DARK: p.color_dark,
   TITLE: p.font_title, BODY: p.font_body,
 };

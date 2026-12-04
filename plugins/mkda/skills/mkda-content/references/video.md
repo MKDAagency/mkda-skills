@@ -11,10 +11,12 @@ Videos are HTML pages rendered by [HyperFrames](https://github.com/heygen-com/hy
 
 ## Rules
 
-- Length 20-30 s for a reel, 4-8 for a moving slide or story.
+- A reel is 15 s, one idea per scene; up to 30 only when the user asks. 4-8 s for a moving slide or story.
 - Frame 0 already shows the question or promise **and** the real thing. The question closes only at the end.
 - A visual change every 1-3 s, with pauses to read.
-- A sentence stays for 0.3 s a word, never under 1.5 s. 14 words at most.
+- A sentence stays for 0.3 s a word, never under 1.5 s. 14 words at most. Once in, it keeps moving gently: nothing stands still for more than half a second, except the ending.
+- Full frames: text and images fill at least two thirds of the usable height, apart from the instant text comes in. Minimal looks come from one big lead element, not from empty space.
+- Nothing overlaps, transitions included: a scene comes in when the previous one has left.
 - Reels and stories: text and important things between 168 and 1600 px from the top.
 - The last second is still.
 - At least 3 ways of moving and 4 framings, each pointing at something. Not the opening, main transition or close of the last three reels.

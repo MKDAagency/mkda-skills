@@ -19,15 +19,15 @@
   window.__timelines = window.__timelines || {};
   const tl = gsap.timeline({ paused: true });
   const cut = (from, to, t) => tl.set(from, { autoAlpha: 0 }, t).set(to, { autoAlpha: 1 }, t);
-  cut("#s1", "#s2", 5);
-  tl.from("#s2 .step", { scale: 0.6, opacity: 0, duration: 0.5, ease: "power3.out" }, 5.05)
-    .from("#s2 h2", { x: 90, opacity: 0, duration: 0.5, ease: "expo.out" }, 5.2);
-  cut("#s2", "#s3", 10);
-  tl.from("#s3 h2", { clipPath: "inset(0 100% 0 0)", duration: 0.6, ease: "power2.inOut" }, 10)
-    .from("#s3 p", { y: 50, opacity: 0, duration: 0.5, ease: "power3.out" }, 10.4);
-  cut("#s3", "#s4", 15);
-  tl.from("#s4 h2", { y: 80, opacity: 0, duration: 0.6, ease: "power3.out" }, 15)
-    .from("#s4 p", { opacity: 0, duration: 0.5 }, 15.6);
+  cut("#s1", "#s2", 3.5);
+  tl.from("#s2 .step", { scale: 0.6, opacity: 0, duration: 0.5, ease: "power3.out" }, 3.55)
+    .from("#s2 h2", { x: 90, opacity: 0, duration: 0.5, ease: "expo.out" }, 3.7);
+  cut("#s2", "#s3", 7.5);
+  tl.from("#s3 h2", { clipPath: "inset(0 100% 0 0)", duration: 0.6, ease: "power2.inOut" }, 7.5)
+    .from("#s3 p", { y: 50, opacity: 0, duration: 0.5, ease: "power3.out" }, 7.9);
+  cut("#s3", "#s4", 11.5);
+  tl.from("#s4 h2", { y: 80, opacity: 0, duration: 0.6, ease: "power3.out" }, 11.5)
+    .from("#s4 p", { opacity: 0, duration: 0.5 }, 12.1);
   window.__timelines["main"] = tl;
   tl.seek(0);
 </script>

@@ -35,7 +35,7 @@ No Node or no browser: deliver texts, storyboard and scene-by-scene direction, a
 
 ## 3. Research
 
-Today, on the web, starting from official pages. Save `research.md` in the job folder: date, sources, how the thing really works, what is uncertain. Check `~/MKDA/output/content/` so a topic is not repeated without meaning to.
+Today, on the web: the best articles of the day, official pages first, then the most reliable guides and outlets, at least three different sources. Save `research.md` in the job folder: date, each source with what was taken from it, how the thing really works, what is uncertain. News reported by one source only stays out; advice the sources disagree on is dropped, saying which and why. Check `~/MKDA/output/content/` so a topic is not repeated without meaning to.
 When the user gives a post or video as reference, study its structure and rhythm; do not copy its words, footage, images or look.
 
 ## 4. Storyboard first

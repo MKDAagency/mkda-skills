@@ -81,7 +81,7 @@ async function check(dir) {
   if (!r) fail("NO TIMELINE: the page needs data-composition-id, data-duration and window.__timelines");
   const bad = [...r.touch.map((x) => `OVERLAP: ${x}`), ...r.network.map((x) => `NETWORK: ${x} must be a local file`), ...r.missing.map((x) => `MISSING IMAGE: ${x}`)];
   if (!r.lines.length) bad.push("NO LINES: mark each sentence with data-line");
-  if (r.kind === "reel" && (r.duration < 20 || r.duration > 30)) bad.push(`LENGTH: ${r.duration} s, a reel is 20-30`);
+  if (r.kind === "reel" && (r.duration < 15 || r.duration > 30)) bad.push(`LENGTH: ${r.duration} s, a reel is 15 (up to 30 when the user asks)`);
   if (r.end > r.duration - 0.99) bad.push(`ENDING NOT STILL: last movement ends at ${r.end.toFixed(1)} s of ${r.duration}`);
   if (r.lines.length && !r.lines.some((x) => x.first === 0)) bad.push("FRAME 0 HAS NO SENTENCE");
   for (const [i, x] of r.lines.entries()) {
