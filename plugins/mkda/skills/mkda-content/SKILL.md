@@ -10,7 +10,7 @@ An idea becomes a carousel (4:5), stories (9:16), a reel (9:16) and captions, in
 
 Work and reply in the user's language. Write content in the language of the audience.
 
-**Read first, every time:** [references/learning.md](references/learning.md) (the user's layer, which wins over everything here) and [references/basics.md](references/basics.md). The user's rules are in `~/MKDA/rules/content.md`.
+**Read first, every time:** [references/learning.md](references/learning.md) (the user's layer, which wins over everything here) and [references/basics.md](references/basics.md). Every piece tells a story: [references/storytelling.md](references/storytelling.md). The user's rules are in `~/MKDA/rules/content.md`.
 When you reach them: [references/design.md](references/design.md) for slides and stories, [references/video.md](references/video.md) and [references/motion.md](references/motion.md) for anything that moves, [references/caption.md](references/caption.md) for captions.
 
 Paths such as `scripts/build.mjs` are relative to this skill's folder; run them with that folder's absolute path.
@@ -40,7 +40,7 @@ When the user gives a post or video as reference, study its structure and rhythm
 
 ## 4. Storyboard first
 
-In `research.md` and in chat: the goal ("after this you can..."), the line worth sending to a friend, the slide titles in a row, what each slide shows and where its image comes from, the reel scene by scene. Wait for a yes, unless the user's rules say to go on.
+In `research.md` and in chat: first the story card (one line, effect, character, want and obstacle, spine; see storytelling.md), then the goal ("after this you can..."), the line worth sending to a friend, the slide titles in a row, what each slide shows and where its image comes from, the reel scene by scene. Wait for a yes, unless the user's rules say to go on.
 
 ## 5. Make it
 

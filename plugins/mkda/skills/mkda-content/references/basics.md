@@ -15,6 +15,16 @@ The user's layer wins over this page.
 9. One rule or number a beginner would send to a friend.
 10. The reel explains why, the carousel says what to do. They do not repeat each other.
 
+## Story
+
+Every piece tells a story, carousel, stories, reel and caption alike. Rules and reasons in `storytelling.md`; in short:
+
+- One line and one character; the viewer is the hero, the user the guide.
+- The cover or first frame opens a question; the second-to-last slide or the last scene closes it.
+- Slide titles read in a row have a "but" or a "therefore" between them, never just "and then".
+- Alternate today and tomorrow and end on tomorrow. The call to action comes after the ending.
+- True stories only, with the effort visible.
+
 ## Words
 
 - Titles: two lines at most (three on the cover), broken where the sense breaks. One sentence of 14 words at most under a title.

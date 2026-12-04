@@ -35,7 +35,7 @@ Prices always come from the user: the list in the profile is a starting point to
 
 ## 3. Outline first
 
-In chat: page titles, what each one tells the client in a line, prices. Wait for a yes. A page with nothing of its own to say is merged here.
+In chat: page titles, what each one tells the client in a line, which step of the story it tells (see [references/rules.md](references/rules.md), Story), prices. Wait for a yes. A page with nothing of its own to say is merged here.
 
 ## 4. Writing
 

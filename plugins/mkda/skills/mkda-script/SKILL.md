@@ -10,7 +10,7 @@ The result is always the same: scripts written for one precise business, checked
 
 Work and reply in the user's language. Write scripts in the language of the audience.
 
-**Read first, every time:** [references/learning.md](references/learning.md) (the user's layer, which wins over everything here) and [references/basics.md](references/basics.md). The user's rules for this skill are in `~/MKDA/rules/script.md`.
+**Read first, every time:** [references/learning.md](references/learning.md) (the user's layer, which wins over everything here) and [references/basics.md](references/basics.md). Spoken scripts follow [references/storytelling.md](references/storytelling.md). The user's rules for this skill are in `~/MKDA/rules/script.md`.
 
 Paths such as `scripts/check.py` are relative to this skill's folder; run them with that folder's absolute path.
 
@@ -39,7 +39,7 @@ From the request: how many scripts, topic limits, landing pages, shoot date. Ask
 
 ## 5. Angles first
 
-Show a table with number, awareness level, audience, angle, hook, and the closest past script. Wait for a yes. Mistakes are cheaper here.
+Show a table with number, awareness level, audience, angle, story effect (suspense, empathy, smile or wonder), hook, and the closest past script. Wait for a yes. Mistakes are cheaper here.
 
 ## 6. Writing
 
@@ -49,6 +49,9 @@ Required: `n, level, persona, title, hook, body (list of lines), closing, facts,
 A safer alternative to script 2 has `n` `"2B"` and follows it.
 
 Read each one aloud, at about 2.5 words a second. The hook names the viewer's problem or situation within 3 seconds. Rewrite what stumbles or sounds written.
+
+Every spoken script then passes the storytelling check in storytelling.md: one line and one character the audience recognises; what they want and what blocks them in the first lines; a true case with cause and effect, not a list of benefits; effort visible; the business's product causes the turn; brand, offer and call to action after the story closes the hook's question.
+How much story depends on the awareness level: Unaware and Problem Aware, the story can fill almost the whole body; Solution Aware, half story and half facts; Product Aware and Most Aware, one or two lines of story, then verified facts, the offer and the call to action, with a short true case as proof.
 
 ```bash
 python3 scripts/check.py <scripts.json> ~/MKDA/profile.md ~/MKDA/rules/script.md ~/MKDA/clients/<name>.md

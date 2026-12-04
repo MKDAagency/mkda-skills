@@ -41,6 +41,8 @@ It follows the business:
 - Educational: what it is, benefits, how it works, change, invitation.
 - Evocative: slow lines, atmosphere, visual notes, close on the brand.
 
+In every shape the message moves from today to tomorrow: how it is, the doubt in the middle, how it could be, and only then brand and call to action. In the commercial shape the problem is a challenge people recognise, never agitated.
+
 ## Document
 
 One script per page, a tick box for each line, never bullets or chained lists. Working notes (sources, confirmations, shoot notes) stay in the json.

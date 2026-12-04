@@ -1,4 +1,4 @@
-// node scripts/release.mjs sync    copies shared/learning.md into each skill
+// node scripts/release.mjs sync    copies the shared/ files into the skills that use them
 // node scripts/release.mjs check   public-safety and structure checks (exit 1)
 // node scripts/release.mjs zip     check, then dist/<skill>.zip
 import { execFileSync } from "node:child_process";
@@ -10,13 +10,15 @@ const SKILLS = join(ROOT, "plugins/mkda/skills");
 const skills = readdirSync(SKILLS).filter((n) => n.startsWith("mkda-"));
 const git = (...a) => execFileSync("git", a, { cwd: ROOT, encoding: "utf8" });
 const cmd = process.argv[2];
-const shared = join(ROOT, "shared/learning.md");
-const copy = (s) => join(SKILLS, s, "references/learning.md");
+// shared file -> skills that get a copy in references/
+const SHARED = { "learning.md": skills, "storytelling.md": ["mkda-content", "mkda-proposals", "mkda-script"] };
+const shared = (f) => join(ROOT, "shared", f);
+const copy = (s, f) => join(SKILLS, s, "references", f);
 if (!["sync", "check", "zip"].includes(cmd)) {
   console.error("usage: release.mjs sync|check|zip");
   process.exit(2);
 }
-if (cmd === "sync") for (const s of skills) copyFileSync(shared, copy(s));
+if (cmd === "sync") for (const [f, list] of Object.entries(SHARED)) for (const s of list) copyFileSync(shared(f), copy(s, f));
 
 const bad = [];
 const FORBIDDEN = [
@@ -33,7 +35,7 @@ if (!local) {
   console.log("note: no private names list, client names were not checked");
   if (cmd === "zip") bad.push("the private names list is required to make a release");
 }
-const ALLOWED = /^(\.git(ignore|attributes)|README(\.it)?\.md|LICENSE|NOTICE|CHANGELOG\.md|\.claude-plugin\/marketplace\.json|\.github\/workflows\/check\.yml|docs\/images\/[\w-]+\.(jpg|gif)|shared\/learning\.md|scripts\/(release|test)\.mjs|plugins\/mkda\/\.claude-plugin\/plugin\.json|plugins\/mkda\/skills\/mkda-[a-z]+\/(SKILL\.md|(references|scripts|assets)\/[\w./-]+))$/;
+const ALLOWED = /^(\.git(ignore|attributes)|README(\.it)?\.md|LICENSE|NOTICE|CHANGELOG\.md|\.claude-plugin\/marketplace\.json|\.github\/workflows\/check\.yml|docs\/images\/[\w-]+\.(jpg|gif)|shared\/(learning|storytelling)\.md|scripts\/(release|test)\.mjs|plugins\/mkda\/\.claude-plugin\/plugin\.json|plugins\/mkda\/skills\/mkda-[a-z]+\/(SKILL\.md|(references|scripts|assets)\/[\w./-]+))$/;
 for (const f of git("ls-files", "-co", "--exclude-standard").trim().split("\n")) {
   if (!existsSync(join(ROOT, f))) continue;
   if (!ALLOWED.test(f)) bad.push(`${f}: not in the allowed list`);
@@ -56,7 +58,8 @@ for (const s of skills) {
   const d = md.match(/^description: (.*)$/m)?.[1] ?? "";
   if (md.match(/^name: (.*)$/m)?.[1] !== s) bad.push(`${s}: name differs from folder`);
   if (!d || d.length > 200) bad.push(`${s}: description is ${d.length} characters, 1-200`);
-  if (!existsSync(copy(s)) || readFileSync(copy(s), "utf8") !== readFileSync(shared, "utf8")) bad.push(`${s}: learning.md differs, run sync`);
+  for (const [f, list] of Object.entries(SHARED))
+    if (list.includes(s) && (!existsSync(copy(s, f)) || readFileSync(copy(s, f), "utf8") !== readFileSync(shared(f), "utf8"))) bad.push(`${s}: ${f} differs, run sync`);
   for (const [, l] of md.matchAll(/\]\(((?:references|scripts|assets)\/[^)]+)\)/g)) if (!existsSync(join(SKILLS, s, l))) bad.push(`${s}: broken link ${l}`);
   for (const [, l] of md.matchAll(/\b(scripts\/\w+\.(?:py|mjs))/g)) if (!existsSync(join(SKILLS, s, l))) bad.push(`${s}: missing ${l}`);
 }
