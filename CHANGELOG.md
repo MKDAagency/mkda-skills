@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.4.0
+
+New skill: mkda-call. It joins your Google Meet call from Chrome in companion mode (no microphone, no speakers), reads the captions, gives quiet tips while you talk, and writes the minutes as a PDF, an editable document and Markdown: outcome, next steps, analysis (what went well, what to improve, buying signals, objections), what each person said and the transcript. From the phone it works from Meet's own notes or from a voice message. Tasks go to a connected CRM only after your yes.
+
 ## 1.3.0
 
 mkda-content: reels are 15 seconds by default (up to 30 when asked) with full frames, gentle movement and no overlaps in transitions; the carousel cover is always a still image; research reads the best articles of the day from at least three sources and drops advice they disagree on; texts follow how people really ask about the topic; app screens are redrawn in HTML with made-up data instead of the user's recordings.

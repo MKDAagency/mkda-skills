@@ -6,7 +6,7 @@
 
 **Di' a Claude cosa ti serve. Ricevi un lavoro che somiglia alla tua attività.**
 
-Claude è un assistente AI. Una *skill* è un insieme di istruzioni che gli insegna un mestiere. Queste quattro nascono dal metodo di [MKDA Digital Marketing Agency](https://mkdaagency.com). Sono gratuite, non serve saper programmare e lavorano nella tua lingua.
+Claude è un assistente AI. Una *skill* è un insieme di istruzioni che gli insegna un mestiere. Queste cinque nascono dal metodo di [MKDA Digital Marketing Agency](https://mkdaagency.com). Sono gratuite, non serve saper programmare e lavorano nella tua lingua.
 
 **[Installa](#installazione)** · [Cosa ottieni](#cosa-ottieni) · [Primo messaggio](#il-primo-messaggio) · [Come impara](#come-impara) · [Domande](#domande)
 
@@ -44,6 +44,14 @@ Gancio, messaggio e chiusura, in frasi fatte per essere dette. Ricevi un documen
 Apre CapCut sul tuo computer e monta come faresti tu: taglia silenzi e riprese ripetute, bilancia voce e musica senza distorsioni, fa il colore con un livello per ogni correzione e scrive sottotitoli brevi in maiuscolo, con il punto interrogativo solo dove la voce chiede davvero. Non esporta mai senza il tuo sì.
 
 > "Monta queste clip in un video da 30 secondi, musica sotto la mia voce."
+
+### 🎙️ mkda-call: gli appunti delle tue call
+
+![Due pagine di verbale: esito, prossimi passi, analisi, cosa ha detto ciascuno, trascrizione](docs/images/example-call.jpg)
+
+Entra nella tua call Google Meet da Chrome senza microfono né casse, legge i sottotitoli e, se vuoi, ti passa un suggerimento discreto mentre parli. A fine call ricevi il verbale in PDF e in documento modificabile: esito, prossimi passi con chi e entro quando, cosa è andato bene, segnali d'acquisto e obiezioni, la trascrizione. Dal telefono lavora sugli appunti di Meet o su un tuo vocale. Nel tuo CRM non scrive niente senza il tuo sì.
+
+> "Entra nella call delle 15 e prendi appunti."
 
 ### 📄 mkda-proposals: preventivi da mandare
 
@@ -93,6 +101,7 @@ Resta salvato nel tuo account: lo trovi in chat, Cowork e Claude Code. I menu po
 | **Chat di Claude** | testi, script e storyboard; file quando gli strumenti sono disponibili |
 | **Cowork** | file e cartelle del computer, secondo strumenti e permessi |
 | **Claude Code** | tutto, video finiti compresi; l'unico modo per far guidare il computer al montaggio |
+| **Claude in Chrome** | entrare in una call Google Meet per prendere appunti (mkda-call) |
 
 ## Il primo messaggio
 
@@ -109,6 +118,9 @@ Usa mkda-proposals. Prepara un preventivo per [cliente] per [servizio].
 ```
 ```
 Usa mkda-editing. Monta le clip del mio progetto CapCut in un video breve.
+```
+```
+Usa mkda-call. Entra nella mia call e prendi appunti: [link Meet].
 ```
 
 Puoi anche scrivere `/` e scegliere la skill. La prima volta ti fa qualche domanda: tieni pronti sito, logo e colori.
@@ -151,7 +163,7 @@ Apri una nuova chat, controlla che il plugin sia attivo in **Customize > Plugins
 <details>
 <summary><b>Dice che manca uno strumento</b></summary>
 
-Pagine e video richiedono strumenti. La skill ti dice quali, e installa quelli che può solo se dici di sì. Gli script usano Python; i preventivi Python con Playwright, Pillow e pypdf; i contenuti Node 22, più ffmpeg per i video; il montaggio richiede Claude Code o l'app Claude con il controllo del computer attivo, CapCut e ffmpeg. Senza, ricevi comunque testi e storyboard.
+Pagine e video richiedono strumenti. La skill ti dice quali, e installa quelli che può solo se dici di sì. Gli script usano Python; i preventivi Python con Playwright, Pillow e pypdf; i contenuti Node 22, più ffmpeg per i video; il montaggio richiede Claude Code o l'app Claude con il controllo del computer attivo, CapCut e ffmpeg; gli appunti delle call richiedono Claude in Chrome, i sottotitoli attivi in Meet e Python con Chrome per il PDF. Senza, ricevi comunque testi e storyboard.
 </details>
 <details>
 <summary><b>Può pubblicare o mandare email per me?</b></summary>

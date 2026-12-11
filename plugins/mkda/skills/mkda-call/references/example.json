@@ -1,0 +1,96 @@
+{
+  "file": "2026-12-10 - Hotel Aurora - Alex Rivera",
+  "title": "Garden care for Hotel Aurora",
+  "title2": "with Alex Rivera",
+  "subtitle": "First call: planting for the terrace and monthly care.",
+  "parties": [
+    "Sam",
+    "Alex Rivera"
+  ],
+  "meta": [
+    [
+      "Date",
+      "10 December 2026"
+    ],
+    [
+      "Time",
+      "10:00 - 10:35"
+    ],
+    [
+      "Length",
+      "35 minutes"
+    ],
+    [
+      "With",
+      "Alex Rivera, hotel manager"
+    ]
+  ],
+  "outcome": "Alex waits for a proposal with two options for the terrace. Decision by the end of January, before the spring season.",
+  "steps": [
+    {
+      "who": "Sam",
+      "what": "Proposal with two options",
+      "detail": "Planting only, or planting plus monthly care. Photos of a similar terrace.",
+      "due": "Next week"
+    },
+    {
+      "who": "Sam",
+      "what": "Site visit",
+      "detail": "Measure the terrace and check the water supply.",
+      "due": "Suggested: 17/12"
+    },
+    {
+      "who": "Alex Rivera",
+      "what": "Send the terrace plan",
+      "detail": "The architect's drawing with the measures.",
+      "due": "Friday"
+    }
+  ],
+  "analysis": {
+    "went_well": [
+      "Photos of past work shown as soon as Alex asked \"what have you done for hotels?\"."
+    ],
+    "to_improve": [
+      "The monthly price was asked twice before an answer: have the range ready."
+    ],
+    "buying_signals": [
+      "\"If it is ready for April, we can start in February.\""
+    ],
+    "objections": [
+      "\"Last year the plants died in August.\" Needs a plan for summer watering."
+    ]
+  },
+  "summary": [
+    "Hotel Aurora wants a green terrace for guests by April. Last year's planting did not survive the summer.",
+    "Alex will decide with the owner by the end of January."
+  ],
+  "voices": [
+    [
+      "Alex Rivera (Hotel Aurora)",
+      [
+        "Terrace of about 80 square metres, full sun in the afternoon.",
+        "Wants low maintenance: the staff has no time for watering."
+      ]
+    ],
+    [
+      "Sam",
+      [
+        "Suggested drought-tolerant plants and automatic watering.",
+        "Monthly care includes a check after every heat wave."
+      ]
+    ]
+  ],
+  "transcript_note": "Meet captions, cleaned of duplicates.",
+  "transcript": [
+    [
+      "10:02",
+      "Alex Rivera",
+      "What have you done for hotels?"
+    ],
+    [
+      "10:03",
+      "Sam",
+      "Two terraces last year. I will show you the photos now."
+    ]
+  ]
+}
