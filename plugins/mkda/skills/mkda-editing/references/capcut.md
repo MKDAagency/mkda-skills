@@ -4,9 +4,13 @@ Menus can change with the version: if a name differs, look at the screen and ada
 
 ## Working in the background
 
+- **First of all, the layout**: Default for a horizontal project, Vertical for a vertical one (layout icon, top right). CapCut keeps the last one used, and every button moves with it.
+- CapCut in full screen on its own desktop refuses background clicks: ask the user to keep it in a window.
+- To undo in the background use the undo button of the timeline toolbar, one step at a time, looking at the timeline after each; the Edit menu may do nothing.
+- After a group of clicks on a panel, look at the timeline: a stray click can shorten a clip.
 - Use the background computer tools of the app, so the user keeps their mouse. Take a screenshot after every action and zoom to read values: number fields often do not accept typing, so drag the sliders and read the value.
 - Never click a toolbar icon you have not read: look its name up first. AI buttons next to the cut buttons apply effects you did not ask for. If one is hit by mistake, undo at once.
-- Coordinates change when the layout changes (a track added or removed, a panel resized). Take a new screenshot after every add or delete.
+- Coordinates change when the layout changes (a track added or removed, a panel resized, also by the user while you work). Take a new screenshot after every add or delete.
 - Selecting several clips: drag a box from empty space on the right of the track towards the left, then check every clip is highlighted. Delete them together with the bin.
 - A bigger properties panel: drag the divider between the panels and the timeline downwards, and read a whole tab with one zoom.
 

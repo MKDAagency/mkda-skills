@@ -7,6 +7,8 @@ Pieces in `theme.css`: `.dark`, `.tint`, `.photo` (full image `img.bg` with `.ve
 
 - One lead element per slide, big. One bold gesture, not three.
 - Accent colour is for the word or point that matters, never a full background.
+- Circles, boxes and underlines are placed from the centre of the thing they point at, never by eye.
+- When the topic is an app or a product, the background may take its colours and shapes, never its logo as decoration.
 - Change background and composition from slide to slide and from the last job.
 - Safe area: 88 px at top and bottom in carousels; 250 top and 340 bottom in stories.
 - Text at least 28 px in carousels, 36 in stories. Blocks at least 48 px apart.

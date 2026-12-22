@@ -18,7 +18,7 @@ Gli esempi sono stati fatti con queste skill per un marchio inventato.
 
 ![Sette slide di un carosello e due storie nei colori del marchio](docs/images/example-content.jpg)
 
-Caroselli, storie, reel e didascalie. Studia il tema, ti mostra la storyboard, disegna le pagine e controlla che i testi si leggano e niente si sovrapponga.
+Caroselli, storie, reel, didascalie e post LinkedIn. Studia il tema, ti mostra la storyboard, disegna le pagine e controlla che i testi si leggano e niente si sovrapponga.
 
 > "Fai un carosello su come innaffiare le piante senza esagerare."
 
@@ -41,15 +41,15 @@ Gancio, messaggio e chiusura, in frasi fatte per essere dette. Ricevi un documen
 
 ![Una timeline con sottotitoli, livelli di colore, video, voce e musica](docs/images/example-editing.jpg)
 
-Apre CapCut sul tuo computer e monta come faresti tu: taglia silenzi e riprese ripetute, bilancia voce e musica senza distorsioni, fa il colore con un livello per ogni correzione e scrive sottotitoli brevi in maiuscolo, con il punto interrogativo solo dove la voce chiede davvero. Non esporta mai senza il tuo sì.
+Apre CapCut sul tuo computer e monta come faresti tu: taglia silenzi e riprese ripetute, bilancia voce e musica senza distorsioni, fa il colore con un livello per ogni correzione e scrive sottotitoli brevi in maiuscolo, con il punto interrogativo solo dove la voce chiede davvero. Nessuna ripresa compare due volte. Non esporta mai senza il tuo sì, poi controlla il file finito.
 
 > "Monta queste clip in un video da 30 secondi, musica sotto la mia voce."
 
 ### 🎙️ mkda-call: gli appunti delle tue call
 
-![Due pagine di verbale: esito, prossimi passi, analisi, cosa ha detto ciascuno, trascrizione](docs/images/example-call.jpg)
+![Quattro pagine di verbale: esito, prossimi passi, analisi, cosa ha detto ciascuno](docs/images/example-call.jpg)
 
-Entra nella tua call Google Meet da Chrome senza microfono né casse, legge i sottotitoli e, se vuoi, ti passa un suggerimento discreto mentre parli. A fine call ricevi il verbale in PDF e in documento modificabile: esito, prossimi passi con chi e entro quando, cosa è andato bene, segnali d'acquisto e obiezioni, la trascrizione. Dal telefono lavora sugli appunti di Meet o su un tuo vocale. Nel tuo CRM non scrive niente senza il tuo sì.
+Entra nella tua call Google Meet da Chrome senza microfono né casse, legge i sottotitoli e, se vuoi, ti passa un suggerimento discreto mentre parli. A fine call ricevi il verbale in PDF 16:9 con il tuo logo e quello del cliente, e in documento modificabile: esito, prossimi passi con chi e entro quando, cosa è andato bene, segnali d'acquisto e obiezioni, la trascrizione. Dal telefono lavora sugli appunti di Meet o su un tuo vocale. Nel tuo CRM non scrive niente senza il tuo sì.
 
 > "Entra nella call delle 15 e prendi appunti."
 
@@ -57,7 +57,7 @@ Entra nella tua call Google Meet da Chrome senza microfono né casse, legge i so
 
 ![Quattro pagine di un preventivo PDF](docs/images/example-proposal.jpg)
 
-Un PDF 16:9 con i tuoi servizi. **I prezzi li metti sempre tu**: non ne inventa e non invia niente senza il tuo sì.
+Un PDF 16:9 con i tuoi servizi. **I prezzi li metti sempre tu**, tutti insieme alla fine, dopo la storia del cliente e quello che riceve. Non ne inventa e non invia niente senza il tuo sì.
 
 > "Prepara un preventivo per un hotel: piante e cura mensile."
 

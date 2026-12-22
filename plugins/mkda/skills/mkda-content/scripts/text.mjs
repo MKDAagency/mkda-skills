@@ -8,6 +8,7 @@ const STOCK = [
   /\bin today's (digital |fast-paced )?world\b/i, /\bgame[ -]?changer\b/i, /\bunlock (your|the) (full )?potential\b/i,
   /\bdelve\b/i, /\bnot only\b[^.?!]{1,60}\bbut also\b/i, /\bit's not just\b[^.?!]{1,60}\bit's\b/i, /\bseamless(ly)?\b/i,
   /(^|\n)\s*the (result|truth|secret|difference)\s*\?/i, /\bin conclusion\b/i,
+  /\bchanges everything\b/i, /\bmakes all the difference\b/i, /\bthe secret is\b/i, /\bcambia tutto\b/i, /\bfa la differenza\b/i, /\bil segreto è(?!\p{L})/iu,
   /\bnel mondo (digitale )?di oggi\b/i, /\bsblocca(re)? (il|tutto il) (tuo )?potenziale\b/i, /\bun vero e proprio\b/i,
   /\bnon solo\b[^.?!]{1,60}\bma anche\b/i, /\bscopriamo insieme\b/i, /(^|\n)\s*(il risultato|la verità|il segreto)\s*\?/i,
 ];
@@ -31,6 +32,7 @@ const files = process.argv.slice(2);
 if (files[0] === "--selftest") {
   assert.deepEqual(frontmatter('---\r\nbanned: [cheap, "a, b"]\r\nbrand: "X"\r\n---\r\n'), { banned: ["cheap", "a, b"], brand: "X" });
   assert.deepEqual(problems("Cheap — a real game changer.", ["cheap"]).length, 3);
+  assert.equal(problems("Il segreto è qui. This changes everything.").length, 2);
   assert.deepEqual(problems("Cheaper è più bello.", ["cheap", "pi"]), []);
   assert.ok(problems("One two three four. One two three four. One two three four. One two three four. One two three four.").length);
   console.log("selftest ok");

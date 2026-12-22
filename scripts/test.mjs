@@ -16,7 +16,7 @@ const run = (cmd, ...a) => {
 const ok = (r) => assert.equal(r.code, 0, r.out);
 
 for (const s of ["script", "proposals"]) ok(run(py, join(S, `mkda-${s}/scripts/check.py`), "--selftest"));
-for (const f of ["silence", "tone"]) ok(run(py, join(S, `mkda-editing/scripts/${f}.py`), "--selftest"));
+for (const f of ["silence", "tone", "check_export"]) ok(run(py, join(S, `mkda-editing/scripts/${f}.py`), "--selftest"));
 ok(run(py, join(S, "mkda-call/scripts/minutes.py"), "--selftest"));
 ok(run(py, join(S, "mkda-call/scripts/minutes.py"), join(S, "mkda-call/references/example.json"), join(home, "calls"), "--no-pdf"));
 assert.ok(existsSync(join(home, "calls", "2026-12-10 - Hotel Aurora - Alex Rivera.md")));

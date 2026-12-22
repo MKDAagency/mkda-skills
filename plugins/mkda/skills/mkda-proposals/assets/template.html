@@ -168,7 +168,7 @@
 <section class="page photo-bg cover">
   <div class="ph" style="background-image:url({{IMG:cover.jpg}})"></div><div class="veil"></div>
   <div class="pad">{{LOGO_DARK}}
-    <div class="body"><div class="lbl">[PROPOSAL]</div><h1>[TITLE ABOUT THE CLIENT]</h1><p class="sub">[WHAT WE PROPOSE IN ONE LINE]</p>
+    <div class="body"><div class="lbl">[PROPOSAL]</div><h1>[TITLE ABOUT THE CLIENT]</h1>
       <div class="meta"><div>[FOR]<b>[CLIENT]</b></div><div>[BY]<b>{{BRAND}}</b></div><div>[DATE LABEL]<b>[DATE]</b></div></div></div>
   </div>
 </section>
@@ -194,21 +194,21 @@
   <div class="foot">{{LOGO_LIGHT}}<span>03</span></div>
 </section>
 
-<!-- 4 ONE SERVICE, ONE PRICE -->
+<!-- 4 ONE SERVICE: no price here, prices come at the end -->
 <section class="page"><div class="pad"><div class="lbl">[SERVICE]</div><h2>[WHAT YOU GET]</h2>
   <div class="groups">
     <div class="grp"><h3>[GROUP ONE]</h3><ul><li>[ITEM 1A]</li><li>[ITEM 1B]</li><li>[ITEM 1C]</li></ul></div>
     <div class="grp"><h3>[GROUP TWO]</h3><ul><li>[ITEM 2A]</li><li>[ITEM 2B]</li><li>[ITEM 2C]</li></ul></div>
     <div class="grp"><h3>[GROUP THREE]</h3><ul><li>[ITEM 3A]</li><li>[ITEM 3B]</li><li>[ITEM 3C]</li></ul></div>
   </div>
-  <div class="deal"><div><div class="eur">[PRICE]<small>[CURRENCY]</small></div><div class="when">[ONE OFF OR MONTHLY]</div><div class="pay">[PAYMENT TERMS, TAX]</div></div>
-    <div><h4>[WHAT IS INCLUDED]</h4><p>[CONDITIONS AND WHAT STAYS WITH THE CLIENT]</p></div></div>
+  <div class="deal"><div><div class="when">[WHAT YOU RECEIVE]</div></div>
+    <div><h4>[THE RESULT IN THEIR HANDS]</h4><p>[WHAT THEIR TEAM NO LONGER HAS TO DO]</p></div></div>
 </div>
   <div class="foot">{{LOGO_LIGHT}}<span>04</span></div>
 </section>
 
-<!-- 5 TWO PACKAGES: remove if there is only one -->
-<section class="page dark"><div class="pad"><div class="lbl">[PACKAGES]</div><h2>[CHOOSE HOW]</h2>
+<!-- 5 IN 10 SECONDS: one .plan per service or package, what they receive and the price -->
+<section class="page dark" data-page="summary"><div class="pad"><div class="lbl">[IN 10 SECONDS]</div><h2>[WHAT YOU GET AND WHAT IT COSTS]</h2>
   <div class="plans">
     <div class="plan"><div class="pn2">[PACKAGE A]</div><div class="ds">[FOR WHOM A]</div><div class="eur">[PRICE A]<small>[CURRENCY]</small></div><div class="qt">[CONTENTS A]</div></div>
     <div class="plan"><div class="pn2">[PACKAGE B]</div><div class="ds">[FOR WHOM B]</div><div class="eur">[PRICE B]<small>[CURRENCY]</small></div><div class="qt">[CONTENTS B]</div></div>
@@ -218,11 +218,20 @@
   <div class="foot">{{LOGO_DARK}}<span>05</span></div>
 </section>
 
-<!-- 6 SUMMARY -->
-<section class="page dark end"><div class="pad"><div class="lbl">[SUMMARY]</div><h2>[ALL ON ONE PAGE]</h2>
+<!-- 6 WHAT YOU SPEND: every figure in one table -->
+<section class="page dark end" data-page="prices"><div class="pad"><div class="lbl">[THE COST]</div><h2>[HOW MUCH YOU SPEND EACH MONTH]</h2>
   <div class="grid"><table class="sum"><tr><td>[SERVICE ONE]<small>[TERMS ONE]</small></td><td class="v">[PRICE 1]</td></tr><tr><td>[SERVICE TWO]<small>[TERMS TWO]</small></td><td class="v">[PRICE 2]</td></tr></table>
     <div class="faq"><div><h4>[QUESTION ONE]</h4><p>[ANSWER ONE]</p></div><div><h4>[QUESTION TWO]</h4><p>[ANSWER TWO]</p></div><div><h4>[VALIDITY]</h4><p>[VALID UNTIL, TAX]</p></div></div></div></div>
   <div class="sign"><div class="who"><b>{{AUTHOR}}</b><span>{{BRAND}}</span></div>{{LOGO_DARK}}<div class="ct">{{PHONE}} {{EMAIL}}<br>{{WEBSITE}}</div></div>
+</section>
+
+<!-- 7 CLOSING: always the last page. Remove .ph if there is no photo -->
+<section class="page photo-bg cover" data-page="closing">
+  <div class="ph" style="background-image:url({{IMG:cover.jpg}})"></div><div class="veil"></div>
+  <div class="pad">{{LOGO_DARK}}
+    <div class="body"><h1>[THANK YOU]</h1><p class="sub">[ONE LINE THAT PICKS UP THE COVER]</p>
+      <div class="meta"><div>[TO START]<b>[THE ONE NEXT ACTION]</b></div><div>[CONTACT]<b>{{AUTHOR}}</b></div><div>[WRITE TO]<b>{{EMAIL}}</b></div></div></div>
+  </div>
 </section>
 </body>
 </html>

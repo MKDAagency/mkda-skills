@@ -43,14 +43,15 @@ If a way does not work for this user (no note taking in their account, for examp
 ## 4. Minutes
 
 1. Fill a `data.json` as in [references/minutes.md](references/minutes.md), from the captions or the notes.
-2. Run `scripts/minutes.py` with the brand and colours from `~/MKDA/profile.md`. Output in `~/MKDA/output/calls/`.
-3. Look at the PDF pages before showing them.
+2. Run `scripts/minutes.py` with the brand, logo and colours from `~/MKDA/profile.md`, and the client's logo if there is one. The PDF has 16:9 pages to read on screen. Output in `~/MKDA/output/calls/`.
+3. Look at every PDF page before showing them.
 4. If Google Drive is connected and the user wants it there, upload the `.doc.html` as an editable Google Doc and the PDF as it is, in the folder the user chose the first time (save it as a rule). Transcripts are internal: never in a folder shared with the other person.
 
 Never invent: deadlines only if said in the call, analysis only with sentences that were said, "(unclear)" where the captions are not.
 
 ## 5. After the call
 
+- **Client file**: if the call is with a client, add the date, the outcome and the decisions to `~/MKDA/clients/<name>.md`, so the next job starts from there.
 - **Tasks and records**: if a CRM or task tool is connected, show the user a short summary (the client, one task per step they own, the outcome, a status change if one makes sense) and write it **only after a yes**. Never create clients, proposals, contracts or payments from here.
 - **No follow-up email on your own initiative**, not even as a draft. Write one only when asked, and never send it without a yes.
 - Files meant for the other person carry no "v1" or "v2" in the name.

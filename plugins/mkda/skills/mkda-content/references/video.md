@@ -29,6 +29,7 @@ In `research.md`: three ideas in a line each, the one chosen, the object that cr
 ## Footage
 
 `node scripts/video.mjs format <video> --ratio 9:16 [--mute] [--from 3 --for 15]` crops and converts to H.264, 30 fps.
+Sound effects, only in stories and only if the user wants them: a few, each caused by something on screen (a click on a tap, a swish on a passage, a pop on a number), different from the last job, from a library whose licence allows it.
 Music: none is added. The user picks it, so the rights are theirs to check.
 
 ## If the tools are missing

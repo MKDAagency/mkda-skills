@@ -40,7 +40,7 @@ When the user gives a post or video as reference, study its structure and rhythm
 
 ## 4. Storyboard first
 
-In `research.md` and in chat: first the story card (one line, effect, character, want and obstacle, spine; see storytelling.md), then the goal ("after this you can..."), the line worth sending to a friend, the slide titles in a row, what each slide shows and where its image comes from, the reel scene by scene. Wait for a yes, unless the user's rules say to go on.
+In `research.md` and in chat: first the story card (one line, effect, character, want and obstacle, spine; see storytelling.md), then the goal ("after this you can..."), the line worth sending to a friend, the slide titles in a row, what each slide shows and where its image comes from, the reel scene by scene. Before showing it, check the language with the list in basics.md. Wait for a yes, unless the user's rules say to go on.
 
 ## 5. Make it
 
@@ -64,6 +64,7 @@ node scripts/text.mjs <job>/caption.txt        # banned words and machine-soundi
 ```
 
 Fix every problem reported. Then **look at** `sheet.jpg` and `frames.jpg`, every one: unreadable, covered, cut, empty or false things are fixed before delivery.
+Give the content a mark out of 100, looking at it as someone scrolling would, and write why each point is lost: language 25, clear to a beginner 20, design 25, hook 15, usefulness 15. Under 85, fix it before showing it; the mark goes with the preview.
 Last, read as a beginner: one line per slide and scene on what someone new to the topic understands. If it does not lead to the goal, rewrite it.
 
 ## 7. Delivery

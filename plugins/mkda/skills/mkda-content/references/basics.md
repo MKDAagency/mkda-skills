@@ -36,6 +36,19 @@ Every piece tells a story, carousel, stories, reel and caption alike. Rules and 
 - When the topic is a category, name several tools, not one.
 - Talk the way people talk: before writing, read real questions and comments on the topic (forums, Reddit, comments under posts). Short questions, one thing at a time.
 
+- Write as to a friend: words a child knows, one comma at most in a sentence, verbs in the present, a precise scene instead of a concept ("you open your statistics in the evening and see a small number").
+- Office words out: reach, engagement, performance, optimise, "valuable content". Say what they mean ("how many people saw the post"), or explain the word once.
+
+## Check the language before showing
+
+- Every pronoun has its noun on the same slide.
+- The title and its answer match: a yes/no question gets a yes or a no.
+- One name for each thing in the whole piece.
+- No double negatives. Lists in the same form, item by item.
+- Short does not mean chopped: "because", "so", "but" join the sentences. Only full stops make a list, not a talk.
+- No sentence that says nothing, and none made false to keep it simple ("your followers see your posts": not all of them).
+- No ready-made lines: "changes everything", "makes the difference", "the secret is", "here's why", "spoiler", "it's not X, it's Y". Say the thing.
+
 ## Images
 
 - Real ones: the user's photos, official screens, free-licence photos with the licence checked. Keep the source in `research.md`.

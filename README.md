@@ -18,7 +18,7 @@ Everything below was made with these skills for an invented brand.
 
 ![Seven carousel slides and two stories made in the brand's colours](docs/images/example-content.jpg)
 
-Carousels, stories, reels and captions. It researches the topic, shows you the storyboard, draws the pages and checks that text is readable and nothing overlaps.
+Carousels, stories, reels, captions and LinkedIn posts. It researches the topic, shows you the storyboard, draws the pages and checks that text is readable and nothing overlaps.
 
 > "Make a carousel on how to water plants without drowning them."
 
@@ -41,15 +41,15 @@ Hook, message and closing, in lines made to be spoken. You get a Word document w
 
 ![A timeline with captions, colour layers, video, voice and music](docs/images/example-editing.jpg)
 
-It opens CapCut on your computer and edits like you would: cuts silences and repeated takes, balances voice and music so nothing clips, colour-grades on one layer per correction, and writes short capital captions, with a question mark only where the voice really asks. It never exports without your yes.
+It opens CapCut on your computer and edits like you would: cuts silences and repeated takes, balances voice and music so nothing clips, colour-grades on one layer per correction, and writes short capital captions, with a question mark only where the voice really asks. No shot appears twice. It never exports without your yes, then checks the finished file.
 
 > "Edit these clips into a 30-second video, music under my voice."
 
 ### 🎙️ mkda-call: notes from your calls
 
-![Two pages of meeting minutes: outcome, next steps, analysis, what each person said, transcript](docs/images/example-call.jpg)
+![Four pages of meeting minutes: outcome, next steps, analysis, what each person said](docs/images/example-call.jpg)
 
-It joins your Google Meet call from Chrome with no microphone and no speakers, reads the captions and, if you want, gives you a quiet tip while you talk. At the end you get the minutes as a PDF and an editable document: outcome, next steps with who and by when, what went well, buying signals and objections, the transcript. On the phone it works from Meet's own notes or from a voice message. Nothing goes into your CRM without your yes.
+It joins your Google Meet call from Chrome with no microphone and no speakers, reads the captions and, if you want, gives you a quiet tip while you talk. At the end you get the minutes as a 16:9 PDF with your logo and the client's, and as an editable document: outcome, next steps with who and by when, what went well, buying signals and objections, the transcript. On the phone it works from Meet's own notes or from a voice message. Nothing goes into your CRM without your yes.
 
 > "Join my 3 pm call and take notes."
 
@@ -57,7 +57,7 @@ It joins your Google Meet call from Chrome with no microphone and no speakers, r
 
 ![Four pages of a PDF proposal](docs/images/example-proposal.jpg)
 
-A 16:9 PDF with your services. **Prices always come from you**: it never invents one, and never sends anything without your yes.
+A 16:9 PDF with your services. **Prices always come from you**: they are all together at the end, after the client's story and what they receive. It never invents one, and never sends anything without your yes.
 
 > "Prepare a proposal for a hotel: planting and monthly care."
 

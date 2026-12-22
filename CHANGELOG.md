@@ -1,5 +1,15 @@
 # Changelog
 
+## 1.5.0
+
+All five skills updated with what we learned by using them.
+
+- mkda-call: the minutes are a 16:9 PDF to read on screen like a deck, with your logo and the client's on every page; long parts continue on a new page. The decisions also go in the client's file.
+- mkda-proposals: prices come at the end, after a summary readable in 10 seconds; a page on what the client spends each month; a closing page; the client's story and numbers with their sources. The check stops prices that appear too early.
+- mkda-script: hooks of 10 words at most (`hook_max_words` in your profile changes it), one effect and one idea for each script, sources with the date they were read. Scripts saved with an older version need the new `effect` and `line` fields to pass the check.
+- mkda-editing: no shot twice in a video, screens checked for private data, best recording chosen by background noise, music 13-14 dB under the voice, LUTs only on Log footage, the right CapCut layout first, a new check of the finished export.
+- mkda-content: a language check before the preview, a mark out of 100, one sentence per line in captions, LinkedIn posts.
+
 ## 1.4.0
 
 New skill: mkda-call. It joins your Google Meet call from Chrome in companion mode (no microphone, no speakers), reads the captions, gives quiet tips while you talk, and writes the minutes as a PDF, an editable document and Markdown: outcome, next steps, analysis (what went well, what to improve, buying signals, objections), what each person said and the transcript. From the phone it works from Meet's own notes or from a voice message. Tasks go to a connected CRM only after your yes.

@@ -16,6 +16,24 @@ def visible(s):
     return re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>", " ", s)))
 
 
+
+MONEY = r"(?:[€£$¥]|\b(?:EUR|USD|GBP|CHF)\b)\s*\d|\d[\d.,]*\s*(?:[€£$¥]|(?:EUR|USD|GBP|CHF)\b)"
+
+
+def order(text):
+    """Prices come last. Without data-page the user chose another order: nothing to check."""
+    pages = re.findall(r"<section\b([^>]*)>(.*?)</section>", re.sub(r"<!--.*?-->", "", text, flags=re.S), re.S)
+    kinds = [(re.search(r'data-page="(\w+)"', a) or [None, ""])[1] for a, _ in pages]
+    if not any(kinds):
+        return []
+    err = [f'no page with data-page="{k}"' for k in ("summary", "prices", "closing") if k not in kinds]
+    first = next((i for i, k in enumerate(kinds) if k in ("summary", "prices")), len(pages))
+    err += [f"page {i}: a price before the summary: {m[0]}" for i, (_, b) in enumerate(pages[:first], 1) if (m := re.search(MONEY, visible(b)))]
+    if "closing" in kinds and kinds[-1] != "closing":
+        err.append("the closing page must be the last")
+    return err
+
+
 def banned(text):
     m = re.match(r"﻿?---\s*\n(.*?)\n---", text, re.S)
     row = re.search(r"^banned:\s*\[(.*)\]", m.group(1) if m else "", re.M)
@@ -36,11 +54,18 @@ if __name__ == "__main__":
         assert banned('---\nbanned: [cheap, "a, b"]\n---\n') == ["cheap", "a, b"]
         assert len(problems("<p>Cheap — [CLIENT NAME]</p><style>—</style>", ["cheap"])) == 3
         assert problems("<p>Fine, cheaper</p>", ["cheap"]) == []
+        page = lambda k, b: f'<section class="page" data-page="{k}">{b}</section>'
+        end = page("summary", "900 €") + page("prices", "900 €") + page("closing", "Thanks")
+        assert order("<section>What you get, 3 visits</section>" + end) == []
+        assert "page 1" in order("<section>1,900 <small>€</small></section>" + end)[0]
+        assert len(order(page("closing", "") + page("prices", "$5"))) == 2
+        assert order("<section>5 €</section>") == []
         print("selftest ok")
         sys.exit()
     pdf = [x for x in sys.argv[2:] if x.lower().endswith(".pdf")]
     words = [w for f in sys.argv[2:] if f not in pdf and os.path.exists(f) for w in banned(open(f, encoding="utf-8").read())]
-    err = problems(open(os.path.join(sys.argv[1], "proposal.template.html"), encoding="utf-8").read(), words)
+    source = open(os.path.join(sys.argv[1], "proposal.template.html"), encoding="utf-8").read()
+    err = problems(source, words) + order(source)
     for f in pdf:
         from pypdf import PdfReader
         for i, p in enumerate(PdfReader(f).pages, 1):

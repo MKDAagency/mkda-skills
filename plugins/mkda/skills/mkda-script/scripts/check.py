@@ -7,7 +7,7 @@ Exit code 1 if there is a problem.
 """
 import json, os, re, sys
 
-FIELDS = ["n", "level", "persona", "title", "hook", "body", "closing", "facts", "source", "to_confirm", "shoot_note"]
+FIELDS = ["n", "level", "persona", "title", "effect", "line", "hook", "body", "closing", "facts", "source", "to_confirm", "shoot_note"]
 
 
 def frontmatter(text):
@@ -40,10 +40,17 @@ def problems(scripts, p):
     if not isinstance(scripts, list) or not scripts:
         return ["the json must be a list with at least one script"]
     lo, hi = (int(x) for x in p.get("words", [60, 110]))
+    hook_max = int(p.get("hook_max_words", 10))
     brand, least = p.get("brand", ""), int(p.get("brand_min_mentions", 0))
     for s in scripts:
         n = s.get("n", "?")
         err += [f"{n}: empty or missing field: {f}" for f in FIELDS if not s.get(f)]
+        hook = len(s.get("hook", "").split())
+        if hook > hook_max:
+            err.append(f"{n}: hook of {hook} words, at most {hook_max}")
+        source = json.dumps(s.get("source", ""), ensure_ascii=False)
+        if source.strip('"').lower() not in ("", "none") and not re.search(r"\b20\d\d\b", source):
+            err.append(f"{n}: source without the date it was read")
         if not isinstance(s.get("body"), list):
             err.append(f"{n}: body must be a list of lines")
             continue
@@ -61,11 +68,15 @@ def problems(scripts, p):
 def selftest():
     p = merge([frontmatter('---\nbanned: [cheap]\nbrand: Acme\n---\n'), frontmatter('---\nbanned: [x1, "a, b"]\nbrand_min_mentions: 2\nwords: [3, 30]\n---\n')])
     assert p["banned"] == ["cheap", "x1", "a, b"] and p["brand"] == "Acme"
-    ok = {f: "x" for f in FIELDS} | {"hook": "Acme helps you.", "body": ["With Acme it is quicker."], "closing": "Visit us."}
+    ok = {f: "x" for f in FIELDS} | {"hook": "Acme helps you.", "body": ["With Acme it is quicker."], "closing": "Visit us.", "source": "Acme website, read 2026-12-04"}
     assert problems([ok], p) == [], problems([ok], p)
     e = " ".join(problems([ok | {"hook": "Cheap — today."}], p))
     assert "banned: cheap" in e and "banned: —" in e and "fewer than 2" in e, e
     assert not any("banned" in x for x in problems([ok | {"hook": "Acme is cheaper."}], p))
+    e = " ".join(problems([ok | {"hook": "word " * 11, "source": "Acme website"}], p))
+    assert "hook of 11" in e and "without the date" in e, e
+    assert not any("hook of" in x for x in problems([ok | {"hook": "word " * 11}], p | {"hook_max_words": "12"}))
+    assert problems([ok | {"source": "none"}], p) == []
     assert problems({}, p) and problems([ok | {"body": "text"}], p)
     print("selftest ok")
 

@@ -8,7 +8,7 @@ The user's layer wins over this page.
 - About 2.5 words a second: 75-100 words are 30-40 seconds.
 - Numbers in digits. No em dashes. Correct accents and spelling.
 - Plain language; explain each technical term in everyday words.
-- Hook: in the first 3 seconds name the viewer's problem or situation, not the product.
+- Hook: in the first 3 seconds name the viewer's problem or situation, not the product. 10 words at most.
 - Every question in the script gets a real answer, never "contact us and we'll explain".
 - Positive and generous: no fear, no provocation, no attacks on competitors.
 - Nothing that can expire before it airs: prices, promotions, stock.

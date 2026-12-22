@@ -45,10 +45,11 @@ Show a table with number, awareness level, audience, angle, story effect (suspen
 
 Save `~/MKDA/output/scripts/<name>/<YYYY-MM-DD>-v<N>.json`: a list with one object per script.
 
-Required: `n, level, persona, title, hook, body (list of lines), closing, facts, source, to_confirm, shoot_note`. Use `"none"` where there is truly nothing to say.
+Required: `n, level, persona, title, effect, line, hook, body (list of lines), closing, facts, source, to_confirm, shoot_note`. `effect` is one or two of suspense, empathy, smile, wonder; `line` is the one idea of the script; `source` includes the date it was read. Use `"none"` where there is truly nothing to say.
+Optional, for whoever edits: `on_screen`, 3-5 words shown in the first seconds that make sense with the sound off.
 A safer alternative to script 2 has `n` `"2B"` and follows it.
 
-Read each one aloud, at about 2.5 words a second. The hook names the viewer's problem or situation within 3 seconds. Rewrite what stumbles or sounds written.
+Read each one aloud, at about 2.5 words a second. The hook names the viewer's problem or situation within 3 seconds, in 10 words at most (`hook_max_words` in the profile changes it). Rewrite what stumbles or sounds written.
 
 Every spoken script then passes the storytelling check in storytelling.md: one line and one character the audience recognises; what they want and what blocks them in the first lines; a true case with cause and effect, not a list of benefits; effort visible; the business's product causes the turn; brand, offer and call to action after the story closes the hook's question.
 How much story depends on the awareness level: Unaware and Problem Aware, the story can fill almost the whole body; Solution Aware, half story and half facts; Product Aware and Most Aware, one or two lines of story, then verified facts, the offer and the call to action, with a short true case as proof.

@@ -14,12 +14,22 @@ The user's layer wins over this page.
 - Peaks of the finished mix under -6 dB; never let it clip. Louder is not better: balance voice, music and effects.
 - Start with the voice around -2 dB of gain on the clip, then check the peaks. If a clip clips, lower that clip only. **Never set the voice to the maximum.**
 - A different track for each video of the same client, and no silent or quiet intro: cut it so the music is full from 0:00.
-- Music about 13 dB under the voice (around -15 dB of gain), fade out 2 s. If words blur, lower it more: music dense in the same frequencies as the voice hides consonants.
+- Music 13-14 dB under the voice, fade out 2 s (often around -15 dB of gain). Measure it in LUFS, voice against music, stretch by stretch: 8-9 dB is not enough. If words blur, lower it more: music dense in the same frequencies as the voice hides consonants.
 - Delivery loudness for social video is about -14 LUFS (peak and LUFS are different measures). If the editor has no meter, compare with a finished video you like.
 - Ducking (music drops under the voice): 6-12 dB, attack 30-80 ms, release 250-700 ms. Without it, keep the music steady and low. Clean the voice track first.
 - Voice isolation and a vocal filter before levels; the loudest track must be the speech.
 
+- Several recordings of the same text: measure the background noise of each (`ffmpeg -af astats`, Noise floor) and listen to a sample. Above about -45 dB, use a cleaner one if it exists; loudness alone does not tell. After changing the voice, realign the captions.
+
+## Shots
+
+- **No shot twice in the same video**, not even from two files with the same framing. Not enough material: make the neighbouring clips longer, use tight crops of photos with a slow movement, blur screens and papers to save a discarded clip.
+- Never show other people's data: read every screen and paper in the frame at full resolution, small previews hide it.
+
 ## Colour grading
+
+- Check the clip's picture profile first. A conversion LUT is only for Log footage (S-Log, C-Log, V-Log); on a ready-to-view profile it ruins the picture.
+- The look follows the video: natural for companies and talking heads, more cinematic (firm contrast, cool shadows, true warm skin) for emotional films, hotels and events. The client file wins.
 
 - A duplicated project that already carries adjustment layers keeps its grade: only stretch the layers to the new length. Grade from scratch only on an empty project.
 - Correct first, then give a look. Exposure and white balance before colour.

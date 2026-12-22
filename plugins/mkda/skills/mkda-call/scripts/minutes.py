@@ -1,14 +1,14 @@
 #!/usr/bin/env python3
-"""Meeting minutes from a JSON file: a PDF to work on, an HTML file to open as an editable document, and Markdown.
+"""Meeting minutes from a JSON file: a 16:9 PDF to read on screen, an HTML file to open as an editable document, and Markdown.
 
 Usage:
-  python3 minutes.py data.json OUTPUT_DIR [--lang en|it] [--accent "#1E3B34"] [--second "#8A6630"] [--brand NAME] [--no-pdf]
+  python3 minutes.py data.json OUTPUT_DIR [--lang en|it] [--accent "#1E3B34"] [--second "#8A6630"] [--brand NAME] [--logo FILE] [--no-pdf]
   python3 minutes.py --selftest
 
 The PDF needs Chrome or Chromium (found on its own, or set CHROME). Without it, use --no-pdf.
 data.json: see references/minutes.md.
 """
-import argparse, html, json, os, shutil, subprocess, sys, tempfile
+import argparse, base64, html, json, mimetypes, os, re, shutil, subprocess, sys, tempfile
 from pathlib import Path
 
 e = html.escape
@@ -18,11 +18,11 @@ L = {
     "en": dict(kind="Meeting minutes", steps="Next steps", actions="actions", action="Action", who="Who", due="By",
                analysis="Analysis", good="What went well", improve="What to improve", signals="Buying signals",
                objections="Objections", summary="In short", voices="What each person said", notes="Notes to work on",
-               transcript="Transcript", outcome="Outcome"),
+               transcript="Transcript", outcome="Outcome", client="For", cont="continued", turns="turns"),
     "it": dict(kind="Verbale della call", steps="Prossimi passi", actions="azioni", action="Azione", who="Chi", due="Entro",
                analysis="Analisi", good="Cosa è andato bene", improve="Cosa migliorare", signals="Segnali d'acquisto",
                objections="Obiezioni", summary="In breve", voices="Cosa ha detto ciascuno", notes="Note per lavorarci",
-               transcript="Trascrizione", outcome="Esito"),
+               transcript="Trascrizione", outcome="Esito", client="Per", cont="continua", turns="interventi"),
 }
 ANALYSIS = [("went_well", "good"), ("to_improve", "improve"), ("buying_signals", "signals"), ("objections", "objections")]
 
@@ -38,64 +38,119 @@ def find_chrome():
     return None
 
 
-def css(A, B, brand):
+def on(color):
+    """White or dark text, whichever reads better on this colour."""
+    h = color.lstrip("#")
+    h = "".join(c * 2 for c in h) if len(h) == 3 else h
+    r, g, b = (int(h[i:i + 2], 16) for i in (0, 2, 4))
+    return INK if (r * 299 + g * 587 + b * 114) / 1000 > 150 else "#FFFFFF"
+
+
+def css(A, B):
+    serif, sans, fg = "'Newsreader', Georgia, serif", "'Public Sans', Arial, sans-serif", on(A)
     return f"""
-    @page {{ size: A4; margin: 17mm 17mm 20mm;
-      @bottom-left {{ content: "{brand}"; font: 7.5pt 'Public Sans', Arial, sans-serif; color: {GREY}; }}
-      @bottom-right {{ content: counter(page) " / " counter(pages); font: 7.5pt 'Public Sans', Arial, sans-serif; color: {GREY}; }} }}
-    @page :first {{ @bottom-left {{ content: none; }} }}
+    @page {{ size: 1280px 720px; margin: 0; }}
     * {{ box-sizing: border-box; }}
     html {{ -webkit-print-color-adjust: exact; print-color-adjust: exact; }}
-    body {{ margin: 0; color: {INK}; font: 9.6pt/1.5 'Public Sans', Arial, sans-serif; }}
-    .serif {{ font-family: 'Newsreader', Georgia, serif; }}
+    body {{ margin: 0; color: {INK}; font: 15px/1.55 {sans}; }}
+    ul {{ margin: 0; padding-left: 18px; }}
 
-    .top {{ display: flex; justify-content: space-between; align-items: baseline; padding-bottom: 9px; border-bottom: 1.5px solid {A}; }}
-    .mark {{ font-weight: 700; letter-spacing: .02em; color: {A}; font-size: 10pt; }}
-    .kind {{ color: {GREY}; font-size: 8.6pt; }}
-    h1 {{ font: 500 30pt/1.04 'Newsreader', Georgia, serif; letter-spacing: -.012em; margin: 22px 0 0; color: {A}; }}
-    h1 span {{ display: block; font-style: italic; font-weight: 400; color: {INK}; font-size: 21pt; margin-top: 3px; }}
-    .role {{ color: {GREY}; margin: 10px 0 0; max-width: 90ch; }}
-    dl.meta {{ display: grid; grid-template-columns: 1.25fr .8fr .7fr 2fr; margin: 18px 0 0; border-top: 1px solid {LINE}; border-bottom: 1px solid {LINE}; }}
-    dl.meta div {{ padding: 8px 12px 9px; border-left: 1px solid {LINE}; }}
-    dl.meta div:first-child {{ border-left: 0; padding-left: 0; }}
-    dt {{ color: {GREY}; font-size: 7.8pt; }}
-    dd {{ margin: 1px 0 0; font-weight: 600; font-size: 9.2pt; }}
-    .esito {{ margin: 20px 0 6px; padding: 2px 0 2px 16px; border-left: 3px solid {B}; font: 400 13.5pt/1.42 'Newsreader', Georgia, serif; max-width: 60ch; }}
+    .slide {{ width: 1280px; height: 720px; display: grid; grid-template-columns: 300px 1fr; break-after: page; overflow: hidden; }}
+    .slide:last-of-type {{ break-after: auto; }}
+    .rail {{ background: {A}; color: {fg}; padding: 44px 34px 34px 40px; display: flex; flex-direction: column; min-width: 0; }}
+    .logos {{ display: flex; align-items: center; gap: 14px; }}
+    .logos > img {{ max-width: 110px; max-height: 40px; }}
+    .brand {{ font-weight: 700; font-size: 17px; }}
+    .client img {{ display: block; max-width: 96px; max-height: 22px; }}
+    .client.plate {{ background: #fff; border-radius: 5px; padding: 5px 9px; }}
+    .kind, .rail small, .rail dt, .pg, .for {{ opacity: .78; font: 400 12.5px {sans}; }}
+    .kind {{ margin-top: 10px; }}
+    .rail h2 {{ font: 500 38px/1.08 {serif}; margin: 50px 0 0; }}
+    .rail small {{ display: block; font-size: 15px; margin-top: 12px; }}
+    .rail dl {{ margin: auto 0 0; }}
+    .rail dd {{ margin: 1px 0 12px; font-size: 14px; font-weight: 500; line-height: 1.4; }}
+    .pg {{ margin-top: 8px; padding-top: 12px; border-top: 1px solid; display: flex; justify-content: space-between; gap: 12px; }}
+    .pg b {{ white-space: nowrap; }}
+    .main {{ padding: 44px 64px 40px; display: flex; flex-direction: column; min-height: 0; min-width: 0; }}
+    .flow {{ flex: 1; min-height: 0; overflow: hidden; }}
+    .cols {{ column-count: 2; column-gap: 56px; }}
 
-    h2 {{ font: 600 15pt/1.2 'Newsreader', Georgia, serif; color: {A}; margin: 26px 0 10px; break-after: avoid; }}
-    h2 small {{ font: 400 8.6pt 'Public Sans', Arial, sans-serif; color: {GREY}; margin-left: 8px; }}
-    table.passi {{ width: 100%; border-collapse: collapse; }}
-    .passi th {{ text-align: left; font-weight: 500; font-size: 7.8pt; color: {GREY}; padding: 0 8px 6px 0; border-bottom: 1px solid {A}; }}
-    .passi td {{ padding: 10px 8px 10px 0; border-bottom: 1px solid {LINE}; vertical-align: top; }}
-    .passi tr {{ break-inside: avoid; }}
-    .check {{ width: 22px; }}
-    .check i {{ display: block; width: 13px; height: 13px; border: 1.5px solid {A}; border-radius: 3px; margin-top: 2px; }}
-    .az b {{ display: block; font-size: 10pt; }}
-    .az span {{ color: #4A4945; font-size: 8.9pt; }}
-    .chi {{ width: 86px; }}
-    .pill {{ display: inline-block; padding: 2px 9px; border-radius: 20px; font-size: 8pt; font-weight: 600; color: #fff; }}
-    .pill.a {{ background: {A}; }} .pill.b {{ background: {B}; }}
-    .entro {{ width: 104px; font-size: 8.6pt; color: #4A4945; }}
+    .cover h1 {{ font: 500 60px/1.02 {serif}; color: {A}; margin: 8px 0 0; letter-spacing: -.02em; }}
+    .cover h1 span {{ display: block; font-style: italic; font-weight: 400; color: {INK}; font-size: 36px; margin-top: 8px; }}
+    .role {{ color: {GREY}; font-size: 17px; margin: 22px 0 0; max-width: 62ch; }}
+    .cover .logos > img {{ max-width: 190px; max-height: 80px; }}
+    .cover .brand {{ font-size: 24px; }}
+    .for {{ margin: 34px 0 10px; }}
+    .cover .client {{ align-self: flex-start; }}
+    .cover .client img {{ max-width: 190px; max-height: 60px; }}
+    .outcome {{ margin: auto 0 0; padding: 4px 0 4px 26px; border-left: 4px solid {B}; font: 400 26px/1.38 {serif}; }}
+    .outcome small {{ display: block; font: 500 13px {sans}; color: {B}; margin-bottom: 8px; }}
 
-    .breve p {{ font: 400 11pt/1.6 'Newsreader', Georgia, serif; margin: 0 0 9px; max-width: 70ch; }}
-    .voci {{ display: grid; grid-template-columns: 1fr 1fr; gap: 26px; margin-top: 4px; }}
-    .voce h3 {{ margin: 0 0 6px; font-size: 9.6pt; padding-bottom: 5px; border-bottom: 2px solid; }}
-    .voce.a h3 {{ color: {A}; }} .voce.b h3 {{ color: {B}; }}
-    .voce ul, .lista {{ margin: 0; padding-left: 15px; }}
-    .voce li, .lista li {{ margin-bottom: 5px; }}
-    .terne {{ display: grid; grid-template-columns: 1fr 1fr; gap: 14px 26px; }}
-    .blocco {{ background: {SOFT}; border-radius: 6px; padding: 12px 14px 8px; break-inside: avoid; }}
-    .blocco.wide {{ grid-column: 1 / -1; background: none; padding: 0; }}
-    .blocco h3 {{ margin: 0 0 7px; font: 600 10.5pt 'Newsreader', Georgia, serif; color: {A}; }}
+    .thead, .step {{ display: grid; grid-template-columns: 26px 1fr 150px 170px; gap: 0 20px; }}
+    .thead {{ font-size: 12.5px; color: {GREY}; padding-bottom: 8px; border-bottom: 1.5px solid {A}; }}
+    .step {{ padding: 11px 0 10px; border-bottom: 1px solid {LINE}; }}
+    .step i {{ width: 17px; height: 17px; border: 1.8px solid {A}; border-radius: 4px; margin-top: 3px; }}
+    .step.b i {{ border-color: {B}; }}
+    .step b {{ display: block; font-size: 16.5px; }}
+    .step .det, .due {{ color: #4A4945; font-size: 14px; }}
+    .pill {{ justify-self: start; align-self: start; padding: 3px 12px; border-radius: 20px; font-size: 13px; font-weight: 600; }}
+    .pill.a {{ background: {A}; color: {fg}; }} .pill.b {{ background: {B}; color: {on(B)}; }}
 
-    .trascrizione {{ margin-top: 8px; }}
-    .nota {{ color: {GREY}; font-size: 8.4pt; margin: -4px 0 12px; }}
-    .t {{ display: grid; grid-template-columns: 40px 1fr; gap: 12px; margin-bottom: 9px; }}
-    .t time {{ color: {GREY}; font-size: 8pt; font-variant-numeric: tabular-nums; padding-top: 2px; }}
-    .t p {{ orphans: 3; widows: 3; margin: 0; font: 400 10.2pt/1.55 'Newsreader', Georgia, serif; max-width: 76ch; }}
-    .t b {{ font: 600 8.8pt 'Public Sans', Arial, sans-serif; margin-right: 6px; }}
-    .t.a b {{ color: {A}; }} .t.b b {{ color: {B}; }}
+    .short p {{ font: 400 18.5px/1.6 {serif}; margin: 0 0 14px; break-inside: avoid; }}
+    .voices {{ display: grid; grid-template-columns: 1fr 1fr; gap: 28px; align-content: start; }}
+    .voice {{ background: {SOFT}; border-radius: 6px; border-top: 3px solid {A}; padding: 20px 24px 10px; }}
+    .voice h3 {{ margin: 0 0 12px; font-size: 17px; color: {A}; }}
+    .voice.b {{ border-color: {B}; }} .voice.b h3 {{ color: {B}; }}
+    .voice li, .block li {{ margin-bottom: 10px; font-size: 16px; }}
+    .block {{ break-inside: avoid; margin: 0 0 26px; }}
+    .block h3 {{ font: 600 22px {serif}; color: {A}; margin: 0 0 10px; padding-bottom: 6px; border-bottom: 1.5px solid; }}
+    .block.b h3 {{ color: {B}; }}
+    .note {{ color: {GREY}; font-size: 13px; margin: 0 0 16px; }}
+    .t {{ break-inside: avoid; margin: 0 0 9px; font: 400 15.5px/1.55 {serif}; }}
+    .t time {{ font: 500 12px {sans}; color: {GREY}; margin-right: 8px; }}
+    .t b {{ font: 600 13.5px {sans}; margin-right: 6px; color: {A}; }}
+    .t.b b {{ color: {B}; }}
     """
+
+
+# What does not fit in .flow moves to a following page, then the pages are numbered.
+JS = """
+const over = f => f.scrollHeight > f.clientHeight + 1 || f.scrollWidth > f.clientWidth + 1;
+for (const first of [...document.querySelectorAll('.slide')]) {
+  let s = first;
+  for (let guard = 0; guard < 300; guard++) {
+    const f = s.querySelector('.flow');
+    if (!f || !over(f) || f.children.length < 2) break;
+    const n = s.cloneNode(true), nf = n.querySelector('.flow');
+    nf.innerHTML = '';
+    n.querySelector('.rail h2 small').textContent = document.body.dataset.cont;
+    n.querySelector('.note')?.remove();
+    s.after(n);
+    while (over(f) && f.children.length > 1) nf.prepend(f.lastElementChild);
+    s = n;
+  }
+}
+const all = document.querySelectorAll('.slide');
+all.forEach((s, i) => { s.querySelector('.pg b').textContent = (i + 1) + ' / ' + all.length; });
+"""
+
+
+def data_uri(path):
+    p = Path(path).expanduser()
+    if not p.is_file():
+        sys.exit(f"logo not found: {p}")
+    return f"data:{mimetypes.guess_type(p.name)[0] or 'image/png'};base64," + base64.b64encode(p.read_bytes()).decode()
+
+
+def split(text, n=420):
+    """Long turns in pieces of whole sentences, so a page can end between two of them."""
+    out, cur = [], ""
+    for s in re.split(r"(?<=[.?!])\s+", text):
+        if cur and len(cur) + len(s) > n:
+            out.append(cur); cur = s
+        else:
+            cur = f"{cur} {s}".strip()
+    return out + [cur]
 
 
 def side(name, d):
@@ -111,37 +166,51 @@ def ul(items, cls="lista"):
     return f"<ul class={cls}>" + "".join(f"<li>{e(x)}</li>" for x in items) + "</ul>"
 
 
-def render_pdf_html(d, t, A, B, brand):
-    o = [f"<!doctype html><html><meta charset=utf-8><title>{e(d['title'])}</title><style>{css(A, B, e(brand))}</style><body>"]
-    o.append(f"<div class=top><span class=mark>{e(brand)}</span><span class=kind>{t['kind']}</span></div>")
-    o.append(f"<h1>{e(d['title'])}<span>{e(d.get('title2', ''))}</span></h1><p class=role>{e(d.get('subtitle', ''))}</p><dl class=meta>")
-    o += [f"<div><dt>{e(k)}</dt><dd>{e(v)}</dd></div>" for k, v in d.get("meta", [])]
-    o.append(f"</dl><p class=esito>{e(d['outcome'])}</p>")
+def render_pdf_html(d, t, A, B, brand, logo=""):
+    mine = f"<img src='{logo}' alt='{e(brand)}'>" if logo else f"<span class=brand>{e(brand)}</span>"
+    theirs = d.get("_client_logo", "")
+    if theirs:
+        theirs = f"<div class='client{'' if d.get('client_logo_light') else ' plate'}'><img src='{theirs}' alt='{e(d.get('client', ''))}'></div>"
+    facts = lambda rows: "".join(f"<dt>{e(k)}</dt><dd>{e(v)}</dd>" for k, v in rows)
+    meta = d.get("meta", [])
+    # the rail of every page repeats the first and the last pair: date and who was there
+    few = facts(meta[:1] + meta[1:][-1:])
+
+    def slide(title, body, sub=""):
+        o.append(f"<section class=slide><aside class=rail><div class=logos>{mine}{theirs}</div><div class=kind>{t['kind']}</div>"
+                 f"<h2>{e(title)}<small>{e(sub)}</small></h2><dl>{few}</dl><div class=pg><span>{e(d['title'])}</span><b></b></div></aside>"
+                 f"<div class=main>{body}</div></section>")
+
+    o = [f"<!doctype html><html><meta charset=utf-8><title>{e(d['title'])}</title><style>{css(A, B)}</style><body data-cont='{t['cont']}'>"]
+    client = theirs or (f"<b>{e(d['client'])}</b>" if d.get("client") else "")
+    o.append(f"<section class='slide cover'><aside class=rail><div class=logos>{mine}</div><div class=kind>{t['kind']}</div>"
+             + (f"<div class=for>{t['client']}</div>{client}" if client else "")
+             + f"<dl>{facts(meta)}</dl><div class=pg><span></span><b></b></div></aside><div class=main>"
+             f"<h1>{e(d['title'])}<span>{e(d.get('title2', ''))}</span></h1><p class=role>{e(d.get('subtitle', ''))}</p>"
+             f"<p class=outcome><small>{t['outcome']}</small>{e(d['outcome'])}</p></div></section>")
     steps = d.get("steps", [])
-    o.append(f"<h2>{t['steps']}<small>{len(steps)} {t['actions']}</small></h2><table class=passi><thead><tr><th></th>"
-             f"<th>{t['action']}</th><th>{t['who']}</th><th>{t['due']}</th></tr></thead><tbody>")
-    for s in steps:
-        o.append(f"<tr><td class=check><i></i></td><td class=az><b>{e(s['what'])}</b><span>{e(s.get('detail', ''))}</span></td>"
-                 f"<td class=chi><span class='pill {side(s['who'], d)}'>{e(s['who'])}</span></td><td class=entro>{e(s.get('due', ''))}</td></tr>")
-    o.append("</tbody></table>")
+    if steps:
+        rows = "".join(f"<div class='step {side(s['who'], d)}'><i></i><div><b>{e(s['what'])}</b><div class=det>{e(s.get('detail', ''))}</div></div>"
+                       f"<span class='pill {side(s['who'], d)}'>{e(s['who'])}</span><span class=due>{e(s.get('due', ''))}</span></div>" for s in steps)
+        slide(t["steps"], f"<div class=thead><span></span><span>{t['action']}</span><span>{t['who']}</span><span>{t['due']}</span></div>"
+              f"<div class=flow>{rows}</div>", f"{len(steps)} {t['actions']}")
+    block = lambda h, p, c="a": f"<div class='block {c}'><h3>{e(h)}</h3>{ul(p)}</div>"
     if analysis(d, t):
-        o.append(f"<h2>{t['analysis']}</h2><div class=terne>")
-        o += [f"<div class=blocco><h3>{e(h)}</h3>{ul(p)}</div>" for h, p in analysis(d, t)]
-        o.append("</div>")
-    o.append(f"<h2>{t['summary']}</h2><div class=breve>" + "".join(f"<p>{e(p)}</p>" for p in d.get("summary", [])) + "</div>")
+        slide(t["analysis"], "<div class='flow cols'>" + "".join(
+            block(h, p, "b" if h in (t["improve"], t["objections"]) else "a") for h, p in analysis(d, t)) + "</div>")
+    if d.get("summary"):
+        slide(t["summary"], "<div class='flow cols short'>" + "".join(f"<p>{e(p)}</p>" for p in d["summary"]) + "</div>")
     if d.get("voices"):
-        o.append(f"<h2>{t['voices']}</h2><div class=voci>")
-        o += [f"<div class='voce {side(n, d)}'><h3>{e(n)}</h3>{ul(p, 'x')}</div>" for n, p in d["voices"]]
-        o.append("</div>")
+        slide(t["voices"], "<div class='flow voices'>" + "".join(
+            f"<div class='voice {side(n, d)}'><h3>{e(n)}</h3>{ul(p[i:i + 6])}</div>" for n, p in d["voices"] for i in range(0, len(p), 6)) + "</div>")
     if d.get("sections"):
-        o.append(f"<h2>{t['notes']}</h2><div class=terne>")
-        o += [f"<div class=blocco><h3>{e(h)}</h3>{ul(p)}</div>" for h, p in d["sections"]]
-        o.append("</div>")
+        slide(t["notes"], "<div class='flow cols'>" + "".join(block(h, p) for h, p in d["sections"]) + "</div>")
     if d.get("transcript") or d.get("transcript_note"):
-        o.append(f"<section class=trascrizione><h2>{t['transcript']}</h2><p class=nota>{e(d.get('transcript_note', ''))}</p>")
-        o += [f"<div class='t {side(c, d)}'><time>{e(h)}</time><p><b>{e(c)}</b>{e(x)}</p></div>" for h, c, x in d.get("transcript", [])]
-        o.append("</section>")
-    return "".join(o) + "</body></html>"
+        turns = d.get("transcript", [])
+        slide(t["transcript"], f"<p class=note>{e(d.get('transcript_note', ''))}</p><div class='flow cols'>" + "".join(
+            f"<p class='t {side(c, d)}'>" + (f"<time>{e(h)}</time><b>{e(c)}</b>" if i == 0 else "") + f"{e(x)}</p>"
+            for h, c, text in turns for i, x in enumerate(split(text))) + "</div>", f"{len(turns)} {t['turns']}" if turns else "")
+    return "".join(o) + f"<script>{JS}</script></body></html>"
 
 
 def render_doc_html(d, t, A, B, brand):
@@ -195,7 +264,7 @@ def render_md(d, t):
     return "\n".join(out) + "\n"
 
 
-def build(d, outdir, lang="en", accent="#1E3B34", second="#8A6630", brand="", pdf=True):
+def build(d, outdir, lang="en", accent="#1E3B34", second="#8A6630", brand="", pdf=True, logo="", here="."):
     for k in ("file", "title", "parties", "outcome"):
         if not d.get(k):
             sys.exit(f"data.json: '{k}' is missing")
@@ -209,8 +278,11 @@ def build(d, outdir, lang="en", accent="#1E3B34", second="#8A6630", brand="", pd
         chrome = find_chrome()
         if not chrome:
             sys.exit("Chrome not found: set CHROME, or run with --no-pdf")
+        if d.get("client_logo"):
+            # a relative path starts from the folder of data.json
+            d = d | {"_client_logo": data_uri(Path(here) / Path(d["client_logo"]).expanduser())}
         with tempfile.NamedTemporaryFile("w", suffix=".html", delete=False, encoding="utf-8") as f:
-            f.write(render_pdf_html(d, t, accent, second, brand))
+            f.write(render_pdf_html(d, t, accent, second, brand, data_uri(logo) if logo else ""))
         target = Path(f"{base}.pdf")
         subprocess.run([chrome, "--headless=new", "--no-sandbox", "--disable-gpu", "--no-pdf-header-footer", "--virtual-time-budget=8000",
                         f"--print-to-pdf={target}", Path(f.name).as_uri()], check=True, capture_output=True)
@@ -229,6 +301,8 @@ def selftest():
         text = md.read_text(encoding="utf-8")
         assert "Segnali d'acquisto" in text and "Obiezioni" not in text and "- [ ] **Send the quote**" in text, text
         page = render_pdf_html(d, L["en"], "#000", "#111", "Brand")
+        assert on("#000") == "#FFFFFF" and on("#F4E9C8") == INK
+        assert split("One. Two.", 5) == ["One.", "Two."] and split("") == [""]
         assert "Hi &lt;b&gt;" in page and "Buying signals" in page and "Notes to work on" not in page
         bare = {k: d[k] for k in ("file", "title", "parties", "outcome")}
         assert "Transcript" not in render_md(bare, L["en"])
@@ -239,11 +313,11 @@ if __name__ == "__main__":
     p = argparse.ArgumentParser()
     p.add_argument("data", nargs="?"); p.add_argument("outdir", nargs="?")
     p.add_argument("--lang", default="en"); p.add_argument("--accent", default="#1E3B34"); p.add_argument("--second", default="#8A6630")
-    p.add_argument("--brand", default=""); p.add_argument("--no-pdf", action="store_true"); p.add_argument("--selftest", action="store_true")
+    p.add_argument("--brand", default=""); p.add_argument("--logo", default=""); p.add_argument("--no-pdf", action="store_true"); p.add_argument("--selftest", action="store_true")
     a = p.parse_args()
     if a.selftest:
         selftest(); sys.exit()
     if not (a.data and a.outdir):
         p.error("data.json and OUTPUT_DIR are required")
-    for f in build(json.loads(Path(a.data).read_text(encoding="utf-8")), a.outdir, a.lang, a.accent, a.second, a.brand, not a.no_pdf):
+    for f in build(json.loads(Path(a.data).read_text(encoding="utf-8")), a.outdir, a.lang, a.accent, a.second, a.brand, not a.no_pdf, a.logo, Path(a.data).resolve().parent):
         print(f)
