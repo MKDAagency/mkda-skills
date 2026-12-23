@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.6.0
+
+New skill: mkda-realtime. Film a few clips while you work and get back one clean 9:16 story, ready to post. It looks at every clip, keeps the good moments, evens the volume, converts phone HDR and hands you the file, with no editing app. It recognises four kinds of footage (talking to the camera, UGC, interview, B-roll) and gives each its own rhythm: silences cut over 0.3 or 0.6 seconds, a slow zoom on one clip out of two, or no movement at all.
+
 ## 1.5.0
 
 All five skills updated with what we learned by using them.

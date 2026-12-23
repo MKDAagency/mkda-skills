@@ -6,7 +6,7 @@
 
 **Tell Claude what you need. Get work that looks and sounds like your business.**
 
-Claude is an AI assistant. A *skill* is a set of instructions that teaches it a job. These five come from the method of [MKDA Digital Marketing Agency](https://mkdaagency.com). They are free, you don't need to know how to code, and they work in your language.
+Claude is an AI assistant. A *skill* is a set of instructions that teaches it a job. These six come from the method of [MKDA Digital Marketing Agency](https://mkdaagency.com). They are free, you don't need to know how to code, and they work in your language.
 
 **[Install](#install)** · [What you get](#what-you-get) · [First message](#your-first-message) · [How it learns](#how-it-learns) · [Questions](#questions)
 
@@ -44,6 +44,12 @@ Hook, message and closing, in lines made to be spoken. You get a Word document w
 It opens CapCut on your computer and edits like you would: cuts silences and repeated takes, balances voice and music so nothing clips, colour-grades on one layer per correction, and writes short capital captions, with a question mark only where the voice really asks. No shot appears twice. It never exports without your yes, then checks the finished file.
 
 > "Edit these clips into a 30-second video, music under my voice."
+
+### ⚡ mkda-realtime: a story while you work
+
+Film a few clips on the job and ask for the story. It looks at them, keeps the good moments, cuts silences when someone talks and gives you one clean vertical video of 15-30 seconds, ready to post. No editing app, no effects, no text: you add music and stickers in Instagram. It never posts for you.
+
+> "Here are 6 clips from today, make a story."
 
 ### 🎙️ mkda-call: notes from your calls
 
@@ -120,6 +126,9 @@ Use mkda-proposals. Prepare a proposal for [client] for [service].
 Use mkda-editing. Edit the clips in my CapCut project into a short video.
 ```
 ```
+Use mkda-realtime. Make a story from these clips: [folder].
+```
+```
 Use mkda-call. Join my call and take notes: [Meet link].
 ```
 
@@ -163,7 +172,7 @@ Start a new chat, check that the plugin is on in **Customize > Plugins**, and na
 <details>
 <summary><b>It says a tool is missing</b></summary>
 
-Pages and videos need tools. The skill tells you which, and installs the ones it can only if you say yes. Scripts need Python; proposals need Python with Playwright, Pillow and pypdf; content needs Node 22, plus ffmpeg for video; editing needs Claude Code or the Claude app with computer use turned on, CapCut, and ffmpeg; call notes need Claude in Chrome, captions turned on in Meet, and Python with Chrome for the PDF. Without them it still gives you texts and storyboards.
+Pages and videos need tools. The skill tells you which, and installs the ones it can only if you say yes. Scripts need Python; proposals need Python with Playwright, Pillow and pypdf; content needs Node 22, plus ffmpeg for video; editing needs Claude Code or the Claude app with computer use turned on, CapCut, and ffmpeg; stories need ffmpeg and Python with Pillow; call notes need Claude in Chrome, captions turned on in Meet, and Python with Chrome for the PDF. Without them it still gives you texts and storyboards.
 </details>
 <details>
 <summary><b>Can it publish for me or send emails?</b></summary>

@@ -1,8 +1,8 @@
 {
   "name": "mkda",
   "displayName": "MKDA",
-  "version": "1.5.0",
-  "description": "Five skills that work in your brand and remember your corrections: video scripts, Instagram content (carousels, stories, reels, captions), PDF proposals, video editing and meeting notes.",
+  "version": "1.6.0",
+  "description": "Six skills that work in your brand and remember your corrections: video scripts, Instagram content (carousels, stories, reels, captions), PDF proposals, video editing, stories from your clips and meeting notes.",
   "author": {
     "name": "MKDA Digital Marketing Agency",
     "url": "https://mkdaagency.com"
@@ -20,6 +20,8 @@
     "reels",
     "copywriting",
     "video-editing",
+    "stories",
+    "behind-the-scenes",
     "capcut",
     "captions",
     "meeting-notes",

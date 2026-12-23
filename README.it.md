@@ -6,7 +6,7 @@
 
 **Di' a Claude cosa ti serve. Ricevi un lavoro che somiglia alla tua attività.**
 
-Claude è un assistente AI. Una *skill* è un insieme di istruzioni che gli insegna un mestiere. Queste cinque nascono dal metodo di [MKDA Digital Marketing Agency](https://mkdaagency.com). Sono gratuite, non serve saper programmare e lavorano nella tua lingua.
+Claude è un assistente AI. Una *skill* è un insieme di istruzioni che gli insegna un mestiere. Queste sei nascono dal metodo di [MKDA Digital Marketing Agency](https://mkdaagency.com). Sono gratuite, non serve saper programmare e lavorano nella tua lingua.
 
 **[Installa](#installazione)** · [Cosa ottieni](#cosa-ottieni) · [Primo messaggio](#il-primo-messaggio) · [Come impara](#come-impara) · [Domande](#domande)
 
@@ -44,6 +44,12 @@ Gancio, messaggio e chiusura, in frasi fatte per essere dette. Ricevi un documen
 Apre CapCut sul tuo computer e monta come faresti tu: taglia silenzi e riprese ripetute, bilancia voce e musica senza distorsioni, fa il colore con un livello per ogni correzione e scrive sottotitoli brevi in maiuscolo, con il punto interrogativo solo dove la voce chiede davvero. Nessuna ripresa compare due volte. Non esporta mai senza il tuo sì, poi controlla il file finito.
 
 > "Monta queste clip in un video da 30 secondi, musica sotto la mia voce."
+
+### ⚡ mkda-realtime: una storia mentre lavori
+
+Giri qualche clip sul posto e chiedi la storia. Le guarda, tiene i momenti buoni, toglie i silenzi quando qualcuno parla e ti dà un solo video verticale da 15-30 secondi, pronto da postare. Niente programmi di montaggio, effetti o scritte: musica e adesivi li aggiungi tu in Instagram. Non pubblica mai al posto tuo.
+
+> "Ecco 6 clip di oggi, fammi una storia."
 
 ### 🎙️ mkda-call: gli appunti delle tue call
 
@@ -120,6 +126,9 @@ Usa mkda-proposals. Prepara un preventivo per [cliente] per [servizio].
 Usa mkda-editing. Monta le clip del mio progetto CapCut in un video breve.
 ```
 ```
+Usa mkda-realtime. Fai una storia con queste clip: [cartella].
+```
+```
 Usa mkda-call. Entra nella mia call e prendi appunti: [link Meet].
 ```
 
@@ -163,7 +172,7 @@ Apri una nuova chat, controlla che il plugin sia attivo in **Customize > Plugins
 <details>
 <summary><b>Dice che manca uno strumento</b></summary>
 
-Pagine e video richiedono strumenti. La skill ti dice quali, e installa quelli che può solo se dici di sì. Gli script usano Python; i preventivi Python con Playwright, Pillow e pypdf; i contenuti Node 22, più ffmpeg per i video; il montaggio richiede Claude Code o l'app Claude con il controllo del computer attivo, CapCut e ffmpeg; gli appunti delle call richiedono Claude in Chrome, i sottotitoli attivi in Meet e Python con Chrome per il PDF. Senza, ricevi comunque testi e storyboard.
+Pagine e video richiedono strumenti. La skill ti dice quali, e installa quelli che può solo se dici di sì. Gli script usano Python; i preventivi Python con Playwright, Pillow e pypdf; i contenuti Node 22, più ffmpeg per i video; il montaggio richiede Claude Code o l'app Claude con il controllo del computer attivo, CapCut e ffmpeg; le storie richiedono ffmpeg e Python con Pillow; gli appunti delle call richiedono Claude in Chrome, i sottotitoli attivi in Meet e Python con Chrome per il PDF. Senza, ricevi comunque testi e storyboard.
 </details>
 <details>
 <summary><b>Può pubblicare o mandare email per me?</b></summary>
